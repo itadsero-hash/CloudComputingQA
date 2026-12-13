@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud computing exam practice</title>
+<meta name="claude:search" content="A bilingual Arabic and English exam practice site for a cloud computing theory course, with a theory bank (cloud basics, virtualization, hypervisors, containers, storage) and a separate practical bank (Kubernetes, kubectl, YAML manifests, persistent volumes, autoscaling). Trainees pick topics and switch between a study mode with instant explanations and a timed exam mode with a score report. Clean white quiz interface with an ultramarine header, like a question bank or flashcard trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecedf5);--mut:light-dark(#5b6170,#9ea3b8);--line:light-dark(#e2e4ea,#262838);--soft:light-dark(#f3f4f8,#161827);--acc:light-dark(#1d2bd8,#7b86ff);--accbg:light-dark(#1d2bd8,#1a1f6e);--ok:light-dark(#0f7a3d,#4fd18a);--okbg:light-dark(#e6f5ec,#10291c);--bad:light-dark(#c4251b,#ff7a6e);--badbg:light-dark(#fdeceb,#2e1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
+.en,[lang=en]{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--accbg);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;padding-block:18px}
+header h1{margin:0;font:600 clamp(24px,4vw,36px)/1.1 "Spectral","IBM Plex Sans Arabic",serif}
+header h1 small{display:block;font:500 15px/1.4 "IBM Plex Sans Arabic","Inter",sans-serif;opacity:.85;margin-top:6px}
+.seg{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:0 14px;min-height:40px;border-radius:999px;font-weight:500;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:#1d2bd8}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<header><div class="wrap">
+<h1 id="title">تدريب امتحان الحوسبة السحابية<small>النظري والعملي · Theory & practical</small></h1>
+<div class="ctl">
+<div class="seg" role="group" aria-label="Mode" id="modeSeg"><button data-m="study">مذاكرة</button><button data-m="exam">امتحان</button></div>
+<div class="seg" role="group" aria-label="Language" id="langSeg"><button data-l="ar">ع</button><button data-l="both">ع + EN</button><button data-l="en">EN</button></div>
+</div>
+</div></header>
+
+<style>
+main.wrap{padding-block:28px 60px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 22px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.tp{display:flex;gap:12px;align-items:flex-start;text-align:start;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:14px;min-height:44px}
+.tp[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.tp .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;margin-top:2px;color:#fff;font-size:14px}
+.tp[aria-pressed=true] .box{background:var(--acc);border-color:var(--acc)}
+.tp b{display:block;font-weight:600;line-height:1.35}
+.tp span.m{font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:end;margin-top:22px}
+.fld label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:0 16px;min-height:44px;font-weight:500}
+.chip[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--soft)}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:0 22px;min-height:48px;font-weight:700;font-size:16px}
+.btn.alt{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.linkb{border:0;background:none;color:var(--acc);font-weight:600;padding:8px 4px;min-height:44px}
+.summary{margin-top:26px;padding:16px 18px;border-radius:12px;background:var(--soft);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.summary p{margin:0}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+.banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.bank{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:16px 18px;min-height:44px}
+.bank b{font-size:clamp(20px,3vw,26px);line-height:1.2}.bank span{color:var(--mut);font-size:14px}
+.bank[aria-pressed=true]{border-color:var(--acc);background:var(--accbg);color:#fff}.bank[aria-pressed=true] span{color:#fff;opacity:.85}
+pre.code{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;text-align:left;margin:0 0 16px;overflow-x:auto}
+</style>
+<main class="wrap">
+<section id="setup"></section>
+<section id="quiz" hidden></section>
+<section id="results" hidden></section>
+</main>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.prog{flex:1 1 200px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0}
+.timer{font:700 18px "Inter",sans-serif;font-variant-numeric:tabular-nums;direction:ltr}
+.timer.low{color:var(--bad)}
+.meta{font-size:14px;color:var(--mut)}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:var(--soft);border-radius:6px;padding:2px 9px;margin-inline-end:6px;margin-bottom:10px}
+.qtext{font-size:clamp(18px,2.4vw,21px);font-weight:600;line-height:1.5;margin:4px 0 18px}
+.dual>span{display:block}.dual>span+span{margin-top:6px}
+.dual.qtext>span+span{font-weight:500;color:var(--mut)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;min-height:48px;line-height:1.45}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 14px "Inter",sans-serif}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:var(--soft)}.opt.sel .k{background:var(--acc);color:#fff;border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt .dual>span+span{color:var(--mut);margin-top:2px}
+textarea{width:100%;min-height:130px;border:1.5px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font-size:16px;resize:vertical}
+.fb{margin-top:16px;border-radius:10px;padding:14px 16px;background:var(--soft)}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb h4{margin:0 0 6px;font-size:16px}
+.fb.ok h4{color:var(--ok)}.fb.no h4{color:var(--bad)}
+.fb p{margin:0}.fb .dual>span+span{margin-top:8px}
+.ref{font-size:13px;color:var(--mut);margin-top:8px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:20px}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.grid button{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font:600 14px "Inter",sans-serif}
+.grid button.done{background:var(--soft);border-color:var(--mut)}
+.grid button.cur{border-color:var(--acc);color:var(--acc)}
+.grid button.g{background:var(--okbg);border-color:var(--ok)}.grid button.r{background:var(--badbg);border-color:var(--bad)}
+.self{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.self button{min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-weight:600}
+.self button.on.y{background:var(--ok);border-color:var(--ok);color:#fff}.self button.on.n{background:var(--bad);border-color:var(--bad);color:#fff}
+</style>
+
+<style>
+.score{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:18px 34px;align-items:center;margin-bottom:26px}
+@media(max-width:640px){.score{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 clamp(56px,10vw,92px)/1 "Inter",sans-serif;color:var(--acc);direction:ltr}
+.big small{font-size:.35em;color:var(--mut);font-weight:500}
+.tbars{display:grid;gap:10px}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center;font-size:14px}
+.tb .tr{grid-column:1/-1;height:10px;background:var(--soft);border-radius:9px;overflow:hidden}
+.tb .tr i{display:block;height:100%;background:var(--acc)}
+.tb .n{text-align:end;font-variant-numeric:tabular-nums;direction:ltr;font-family:Inter,sans-serif}
+.rv{border-top:1px solid var(--line);padding:18px 0}
+.rv .st{font-weight:700;font-size:14px}
+.rv .st.ok{color:var(--ok)}.rv .st.no{color:var(--bad)}.rv .st.pend{color:var(--acc)}
+.rv p{margin:6px 0}
+.ans{font-size:15px}.ans b{font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 4px}
+.dlg{position:fixed;inset:0;background:rgba(10,12,30,.5);display:grid;place-items:center;padding:18px;z-index:20}
+.dlg>div{background:var(--bg);border-radius:14px;padding:22px;max-width:440px;width:100%}
+.dlg p{margin:0 0 18px}
+.dlg .nav{margin-top:0;justify-content:flex-start}
+</style>
+
+<script>
+const TOPICS=[
+{id:"t1",en:"Cloud computing fundamentals",ar:"أساسيات الحوسبة السحابية",doc:1},
+{id:"t2",en:"Cloud architecture & key technologies",ar:"بنية الحوسبة السحابية وتقنياتها الأساسية",doc:1},
+{id:"t3",en:"Virtualization concepts",ar:"مفاهيم المحاكاة الافتراضية",doc:2},
+{id:"t4",en:"Hypervisors: architectures, KVM & Xen",ar:"الـ Hypervisor: البنى و KVM و Xen",doc:2},
+{id:"t5",en:"Containers & Docker",ar:"الحاويات و Docker",doc:2},
+{id:"t6",en:"Storage virtualization & resources",ar:"محاكاة التخزين وموارد التخزين",doc:3},
+{id:"t7",en:"Data stores & VM disks",ar:"مخازن البيانات وأقراص الأجهزة الافتراضية",doc:3},
+{id:"t8",en:"RAID, LUNs & FusionCompute operations",ar:"RAID و LUN وعمليات FusionCompute",doc:3}
+];
+const Q=[
+// ---------- t1
+{t:"t1",k:"mcq",en:"Whose definition of cloud computing is the most widely accepted?",ar:"أي جهة يُعد تعريفها للحوسبة السحابية هو الأكثر قبولًا؟",
+o:[["NIST (National Institute of Standards and Technology)","NIST (المعهد الوطني للمعايير والتقنية)"],["IEEE","IEEE"],["ISO","ISO"],["Gartner","Gartner"]],a:0,
+xe:"After a long debate, the NIST definition became the widely acknowledged one.",xa:"بعد جدل طويل أصبح تعريف NIST هو المعترف به والمقبول على نطاق واسع.",r:"1·14"},
+{t:"t1",k:"mcq",en:"According to NIST, cloud computing is defined as a:",ar:"وفقًا لـ NIST، تُعرَّف الحوسبة السحابية بأنها:",
+o:[["Model","نموذج (Model)"],["Technology","تقنية (Technology)"],["Hardware product","منتج عتاد"],["Network protocol","بروتوكول شبكات"]],a:0,
+xe:"NIST defines cloud computing as a model (business or service model), not a technology.",xa:"يعرّف NIST الحوسبة السحابية كنموذج (نموذج أعمال أو نموذج خدمة) وليس كتقنية.",r:"1·14"},
+{t:"t1",k:"mcq",en:"How many basic features of cloud computing does NIST list?",ar:"كم عدد الخصائص الأساسية للحوسبة السحابية التي يذكرها NIST؟",
+o:[["3","3"],["4","4"],["5","5"],["8","8"]],a:2,
+xe:"Five: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.",xa:"خمس خصائص: الخدمة الذاتية حسب الطلب، الوصول الواسع عبر الشبكة، تجميع الموارد، المرونة السريعة، الخدمة المقاسة.",r:"1·15"},
+{t:"t1",k:"mcq",en:"Which of the following is NOT one of the five basic features of cloud computing?",ar:"أي مما يلي ليس من الخصائص الأساسية الخمس للحوسبة السحابية؟",
+o:[["On-demand self-service","الخدمة الذاتية حسب الطلب"],["Broad network access","الوصول الواسع عبر الشبكة"],["Resource pooling","تجميع الموارد"],["Homogeneity","التجانس (Homogeneity)"]],a:3,
+xe:"Homogeneity is one of the eight common points, not one of the five basic features.",xa:"التجانس من النقاط المشتركة الثماني، وليس من الخصائص الأساسية الخمس.",r:"1·15, 1·18"},
+{t:"t1",k:"mcq",en:"«Users can use IT services from any device, in any place, at any time» describes which feature?",ar:"عبارة «يستطيع المستخدم استخدام خدمات تقنية المعلومات من أي جهاز وفي أي مكان وأي وقت» تصف أي خاصية؟",
+o:[["Rapid elasticity","المرونة السريعة"],["Broad network access","الوصول الواسع عبر الشبكة"],["Measured service","الخدمة المقاسة"],["Resource pooling","تجميع الموارد"]],a:1,
+xe:"Broad network access lets users reach IT services from any device, anywhere, anytime.",xa:"الوصول الواسع عبر الشبكة يتيح الوصول إلى الخدمات من أي جهاز وأي مكان وأي وقت.",r:"1·15"},
+{t:"t1",k:"mcq",en:"Which feature is a business-level concept where services are charged by units such as hour, day or month?",ar:"أي خاصية تُعد مفهومًا على مستوى الأعمال حيث تُحاسَب الخدمات بوحدات مثل الساعة أو اليوم أو الشهر؟",
+o:[["Measured service","الخدمة المقاسة"],["On-demand self-service","الخدمة الذاتية حسب الطلب"],["Rapid elasticity","المرونة السريعة"],["Broad network access","الوصول الواسع عبر الشبكة"]],a:0,
+xe:"Measured service: charging is based on resources used; higher measurement accuracy means higher efficiency.",xa:"الخدمة المقاسة: المحاسبة على أساس الموارد المستخدمة، وكلما زادت دقة القياس زادت الكفاءة.",r:"1·15"},
+{t:"t1",k:"tf",en:"A hybrid cloud is a cloud that combines two or more deployment modes.",ar:"السحابة الهجينة هي سحابة تجمع بين نمطين أو أكثر من أنماط النشر.",a:true,
+xe:"Correct. Hybrid cloud = a cloud that has two or more deployment modes.",xa:"صحيح. السحابة الهجينة هي سحابة تضم نمطين أو أكثر من أنماط النشر.",r:"1·16"},
+{t:"t1",k:"mcq",en:"A cloud that shares infrastructure resources and is established for a specified community or industry is a:",ar:"السحابة التي تتشارك موارد البنية التحتية وتُنشأ لمجتمع أو قطاع محدد هي:",
+o:[["Private cloud","سحابة خاصة"],["Public cloud","سحابة عامة"],["Community cloud","سحابة مجتمعية"],["Hybrid cloud","سحابة هجينة"]],a:2,
+xe:"That is the community cloud.",xa:"هذه هي السحابة المجتمعية (Community cloud).",r:"1·16"},
+{t:"t1",k:"mcq",en:"Which service mode provides the cloud environment for deploying applications?",ar:"أي نمط خدمة يوفر البيئة السحابية لنشر التطبيقات؟",
+o:[["IaaS","IaaS"],["PaaS","PaaS"],["SaaS","SaaS"],["DaaS","DaaS"]],a:1,
+xe:"PaaS provides the platform/environment for deploying applications.",xa:"PaaS يوفر المنصة أو البيئة اللازمة لنشر التطبيقات.",r:"1·17"},
+{t:"t1",k:"mcq",en:"Which service mode leases computing resources such as processing capability, storage space and network capacity?",ar:"أي نمط خدمة يؤجر موارد الحوسبة مثل قدرة المعالجة ومساحة التخزين وسعة الشبكة؟",
+o:[["SaaS","SaaS"],["PaaS","PaaS"],["IaaS","IaaS"],["None of these","لا شيء مما سبق"]],a:2,
+xe:"IaaS leases infrastructure: processing, storage and network capacity.",xa:"IaaS يؤجر البنية التحتية: المعالجة والتخزين وسعة الشبكة.",r:"1·17"},
+{t:"t1",k:"tf",en:"SaaS provides applications that can be used directly over the network.",ar:"يوفر SaaS تطبيقات يمكن استخدامها مباشرة عبر الشبكة.",a:true,
+xe:"Correct. SaaS = ready applications used directly on the network.",xa:"صحيح. SaaS هو تطبيقات جاهزة تُستخدم مباشرة عبر الشبكة.",r:"1·17"},
+{t:"t1",k:"mcq",en:"The common point «Homogeneity» can also be understood as:",ar:"يمكن فهم النقطة المشتركة «التجانس» أيضًا على أنها:",
+o:[["Standardization","التوحيد القياسي (Standardization)"],["Geographic distribution","التوزيع الجغرافي"],["Virtualization","المحاكاة الافتراضية"],["Massive scale","النطاق الضخم"]],a:0,
+xe:"Homogeneity = standardization, like using the same voltage and socket for electricity.",xa:"التجانس يعني التوحيد القياسي، مثل استخدام نفس الجهد ونفس المقبس في الكهرباء.",r:"1·18"},
+{t:"t1",k:"tf",en:"NIST lists eight common points of cloud computing, including virtualization and low-cost software.",ar:"يذكر NIST ثماني نقاط مشتركة للحوسبة السحابية، منها المحاكاة الافتراضية والبرمجيات منخفضة التكلفة.",a:true,
+xe:"Correct. The eight: massive scale, homogeneity, virtualization, resilient computing, low-cost software, geographic distribution, service orientation, advanced security technologies.",xa:"صحيح. النقاط الثماني: النطاق الضخم، التجانس، المحاكاة الافتراضية، الحوسبة المرنة، البرمجيات منخفضة التكلفة، التوزيع الجغرافي، التوجه نحو الخدمة، تقنيات الأمان المتقدمة.",r:"1·18"},
+{t:"t1",k:"short",en:"List the four cloud deployment modes and the three cloud service modes.",ar:"اذكر أنماط النشر الأربعة للسحابة وأنماط الخدمة الثلاثة.",
+me:"Deployment modes: private cloud, community cloud, public cloud, hybrid cloud. Service modes: IaaS (leases computing, storage and network capacity), PaaS (environment for deploying applications), SaaS (applications used directly over the network).",
+ma:"أنماط النشر: السحابة الخاصة، السحابة المجتمعية، السحابة العامة، السحابة الهجينة. أنماط الخدمة: IaaS (تأجير قدرات الحوسبة والتخزين والشبكة)، PaaS (بيئة لنشر التطبيقات)، SaaS (تطبيقات تُستخدم مباشرة عبر الشبكة).",r:"1·16–17"},
+// ---------- t2
+{t:"t2",k:"mcq",en:"According to the slides, in which year did the second platform recede and the cloud-based «third platform» come into being?",ar:"وفقًا للشرائح، في أي عام تراجعت المنصة الثانية وظهرت «المنصة الثالثة» القائمة على السحابة؟",
+o:[["2008","2008"],["2012","2012"],["2015","2015"],["2019","2019"]],a:2,
+xe:"In 2015 the second platform receded and the third platform (cloud, big data, mobile, social) came into being.",xa:"في 2015 تراجعت المنصة الثانية وظهرت المنصة الثالثة (السحابة، البيانات الضخمة، الموبايل، الشبكات الاجتماعية).",r:"1·9"},
+{t:"t2",k:"tf",en:"Enterprises are gradually shifting from purely self-built IT to a hybrid cloud mode: core applications on private clouds, common applications leased from public clouds.",ar:"تتحول المؤسسات تدريجيًا من أنظمة تقنية معلومات مبنية ذاتيًا بالكامل إلى نمط السحابة الهجينة: التطبيقات الأساسية على سحابة خاصة، والتطبيقات العامة مستأجرة من سحابة عامة.",a:true,
+xe:"Correct. The business model moves from self-construction to leasing.",xa:"صحيح. نموذج الأعمال يتحول من البناء الذاتي إلى التأجير.",r:"1·10"},
+{t:"t2",k:"mcq",en:"Cloud computing construction is moving:",ar:"يتجه بناء الحوسبة السحابية:",
+o:[["From scale-out style to scale-up style","من أسلوب التوسع الأفقي إلى التوسع الرأسي"],["From scale-up style to scale-out style","من أسلوب التوسع الرأسي (Scale-up) إلى التوسع الأفقي (Scale-out)"],["From distributed to centralized mainframes","من الموزّع إلى الحواسيب المركزية"],["From open hardware to proprietary hardware","من العتاد المفتوح إلى العتاد المغلق"]],a:1,
+xe:"Open hardware + distributed, software-defined design supports the move from scale-up to scale-out.",xa:"العتاد المفتوح والتصميم الموزع المعرّف بالبرمجيات يدعمان الانتقال من التوسع الرأسي إلى الأفقي.",r:"1·12"},
+{t:"t2",k:"mcq",en:"In scale-up (vertical) expansion, what is increased?",ar:"في التوسع الرأسي (Scale-up)، ما الذي يتم زيادته؟",
+o:[["Capacity only; bandwidth and computing are not increased","السعة فقط، دون زيادة عرض النطاق أو قدرة الحوسبة"],["Capacity, processing and I/O bandwidth together","السعة والمعالجة وعرض نطاق الإدخال/الإخراج معًا"],["Number of nodes","عدد العُقد"],["Only network bandwidth","عرض نطاق الشبكة فقط"]],a:0,
+xe:"Scale-up only increases capacity, so the system soon reaches a performance bottleneck.",xa:"التوسع الرأسي يزيد السعة فقط، لذلك يصل النظام سريعًا إلى عنق زجاجة في الأداء.",r:"1·27"},
+{t:"t2",k:"tf",en:"In a scale-out architecture, adding one node upgrades capacity, processing capability and I/O bandwidth at the same time.",ar:"في بنية التوسع الأفقي، إضافة عقدة واحدة ترفع السعة وقدرة المعالجة وعرض نطاق الإدخال/الإخراج في نفس الوقت.",a:true,
+xe:"Correct. Each node includes all three resources, and the expanded system still looks like a single system to users.",xa:"صحيح. كل عقدة تحتوي على الموارد الثلاثة، ويظل النظام بعد التوسع نظامًا واحدًا من منظور المستخدم.",r:"1·27"},
+{t:"t2",k:"mcq",en:"In a cloud computing data center, the traffic is mainly:",ar:"في مركز بيانات الحوسبة السحابية، تكون حركة البيانات بشكل رئيسي:",
+o:[["North-to-south","شمال-جنوب"],["East-to-west","شرق-غرب"],["Only internet-facing","موجهة للإنترنت فقط"],["Only storage traffic","حركة تخزين فقط"]],a:1,
+xe:"Cloud DCs carry mainly east-west traffic (server clusters, VM sync and live migration); tightly coupled DCs were mainly north-south.",xa:"مراكز البيانات السحابية تحمل غالبًا حركة شرق-غرب (تعاون العناقيد، مزامنة الأجهزة الافتراضية والترحيل الحي)، بينما المراكز التقليدية كانت شمال-جنوب.",r:"1·29"},
+{t:"t2",k:"mcq",en:"How does distributed storage reduce cost compared with enterprise storage?",ar:"كيف يقلل التخزين الموزع التكلفة مقارنة بالتخزين المؤسسي؟",
+o:[["By using dedicated high-end storage arrays","باستخدام مصفوفات تخزين مخصصة عالية المستوى"],["By building storage pools from cheap IDE/SATA disks in servers, with multi-copy backup for reliability","ببناء مجمعات تخزين من أقراص IDE/SATA رخيصة داخل الخوادم، مع نسخ متعددة لضمان الموثوقية"],["By removing all backups","بإلغاء النسخ الاحتياطي"],["By using tape only","باستخدام الأشرطة فقط"]],a:1,
+xe:"Enterprise storage uses costly dedicated devices; distributed storage pools cheap server disks and keeps multiple copies.",xa:"التخزين المؤسسي يستخدم أجهزة مخصصة مكلفة، أما الموزع فيجمع أقراص الخوادم الرخيصة ويحتفظ بنسخ متعددة.",r:"1·28"},
+{t:"t2",k:"tf",en:"VM migration in the data center promotes the development of layer-3 routed networks.",ar:"ترحيل الأجهزة الافتراضية داخل مركز البيانات يدفع إلى تطوير شبكات الطبقة الثالثة (التوجيه).",a:false,
+xe:"False. It promotes layer-2 networks with high-density ports and large-capacity communication.",xa:"خطأ. يدفع إلى تطوير شبكات الطبقة الثانية (Layer 2) ذات المنافذ عالية الكثافة والسعة الكبيرة.",r:"1·29"},
+{t:"t2",k:"mcq",en:"The key technologies of cloud computing are classified into which three aspects?",ar:"تُصنَّف التقنيات الأساسية للحوسبة السحابية إلى أي ثلاثة جوانب؟",
+o:[["Overall computing architecture, hardware, software","بنية الحوسبة الشاملة، العتاد، البرمجيات"],["IaaS, PaaS, SaaS","IaaS و PaaS و SaaS"],["Private, public, hybrid","خاصة، عامة، هجينة"],["CPU, memory, disk","المعالج، الذاكرة، القرص"]],a:0,
+xe:"Architecture (performance, reliability, scalability), hardware (servers, storage, switches) and software (parallel computing, distributed storage, virtualization, O&M).",xa:"البنية (الأداء والموثوقية وقابلية التوسع)، العتاد (الخوادم والتخزين والمبدلات)، البرمجيات (الحوسبة المتوازية والتخزين الموزع والمحاكاة والإدارة).",r:"1·26"},
+{t:"t2",k:"short",en:"Explain the difference between scale-up and scale-out expansion, and why cloud computing prefers scale-out.",ar:"اشرح الفرق بين التوسع الرأسي (Scale-up) والتوسع الأفقي (Scale-out)، ولماذا تفضّل الحوسبة السحابية التوسع الأفقي.",
+me:"Scale-up uses the existing system and adds storage capacity only; bandwidth and computing do not grow, so it soon hits a bottleneck. Scale-out adds nodes, each with capacity, processing and I/O bandwidth, so all three grow together and the system stays a single system to users. Cloud prefers scale-out because it gives best performance at minimum cost, simplifies upgrades and lets users buy on demand, lowering TCO.",
+ma:"التوسع الرأسي يعتمد على النظام الحالي ويزيد السعة فقط دون زيادة عرض النطاق أو قدرة الحوسبة، فيصل سريعًا إلى عنق زجاجة. التوسع الأفقي يضيف عُقدًا تحتوي كل منها على سعة ومعالجة وعرض نطاق، فتزيد الثلاثة معًا ويبقى النظام نظامًا واحدًا للمستخدم. تفضله السحابة لأنه يحقق أفضل أداء بأقل تكلفة، ويبسّط الترقية، ويسمح بالشراء حسب الحاجة مما يخفض التكلفة الإجمالية للملكية (TCO).",r:"1·27"},
+// ---------- t3
+{t:"t3",k:"mcq",en:"Virtualization essentially converts:",ar:"المحاكاة الافتراضية تقوم أساسًا بتحويل:",
+o:[["Logical resources into physical resources","الموارد المنطقية إلى موارد مادية"],["Physical resources into logical resources","الموارد المادية إلى موارد منطقية"],["Software into hardware","البرمجيات إلى عتاد"],["Data into applications","البيانات إلى تطبيقات"]],a:1,
+xe:"Virtualization converts physical resources into logical resources, free from physical constraints.",xa:"المحاكاة الافتراضية تحوّل الموارد المادية إلى موارد منطقية غير مقيدة بالقيود المادية.",r:"2·5"},
+{t:"t3",k:"mcq",en:"Which is an example of disk virtualization?",ar:"أي مما يلي مثال على محاكاة الأقراص (Disk virtualization)؟",
+o:[["Page file","ملف الصفحات (Page file)"],["RAID and volume","RAID والـ Volume"],["VLAN","VLAN"],["DVS","DVS"]],a:1,
+xe:"Memory: page file. Disk: RAID and volume. Network: VLAN.",xa:"الذاكرة: Page file. الأقراص: RAID و Volume. الشبكة: VLAN.",r:"2·5"},
+{t:"t3",k:"mcq",en:"In FusionSphere x86 server virtualization, storage is virtualized by:",ar:"في محاكاة خوادم x86 باستخدام FusionSphere، تتم محاكاة التخزين عن طريق:",
+o:[["VIMS (Virtual Image Management System)","VIMS (نظام إدارة الصور الافتراضية)"],["DVS (Distributed Virtual Switch)","DVS (المبدل الافتراضي الموزع)"],["VLAN","VLAN"],["RAID","RAID"]],a:0,
+xe:"Computing: CPU & memory virtualization. Storage: VIMS. Network: DVS.",xa:"الحوسبة: محاكاة المعالج والذاكرة. التخزين: VIMS. الشبكة: DVS.",r:"2·6"},
+{t:"t3",k:"mcq",en:"The operating system that runs on a virtual machine is called the:",ar:"نظام التشغيل الذي يعمل على الجهاز الافتراضي يسمى:",
+o:[["Host OS","Host OS"],["Guest OS","Guest OS"],["Domain 0","Domain 0"],["Hypervisor","Hypervisor"]],a:1,
+xe:"Guest OS runs on a VM; Host OS runs on the physical server.",xa:"Guest OS يعمل على الجهاز الافتراضي، و Host OS يعمل على الخادم المادي.",r:"2·7–8"},
+{t:"t3",k:"mcq",en:"A hypervisor is also known as the:",ar:"يُعرف الـ Hypervisor أيضًا باسم:",
+o:[["VMM (Virtual Machine Monitor)","VMM (مراقب الجهاز الافتراضي)"],["VHM","VHM"],["DRS","DRS"],["HBA","HBA"]],a:0,
+xe:"The hypervisor is the VMM, the core of all virtualization technologies.",xa:"الـ Hypervisor هو الـ VMM، وهو جوهر كل تقنيات المحاكاة الافتراضية.",r:"2·7"},
+{t:"t3",k:"mcq",en:"Which characteristic stores all VM data (hardware config, BIOS, memory, disk and CPU status) in files independent of physical hardware, so a VM can be cloned or migrated by copying files?",ar:"أي خاصية تخزّن كل بيانات الجهاز الافتراضي (إعدادات العتاد و BIOS وحالة الذاكرة والقرص والمعالج) في ملفات مستقلة عن العتاد، بحيث يمكن نسخه أو ترحيله بنسخ الملفات؟",
+o:[["Partition","التقسيم (Partition)"],["Isolation","العزل (Isolation)"],["Encapsulation","التغليف (Encapsulation)"],["Hardware independence","الاستقلال عن العتاد"]],a:2,
+xe:"That is encapsulation.",xa:"هذه هي خاصية التغليف (Encapsulation).",r:"2·10"},
+{t:"t3",k:"tf",en:"If one VM crashes because of an OS failure, the other VMs on the same server also stop.",ar:"إذا تعطل جهاز افتراضي بسبب فشل نظام التشغيل، تتوقف باقي الأجهزة الافتراضية على نفس الخادم.",a:false,
+xe:"False. Because of isolation, the other VMs keep running properly.",xa:"خطأ. بسبب خاصية العزل تستمر الأجهزة الأخرى في العمل بشكل طبيعي.",r:"2·9"},
+{t:"t3",k:"mcq",en:"Without virtualization, the resource utilization rate of a physical server running one application is only about:",ar:"بدون محاكاة افتراضية، يكون معدل استخدام موارد الخادم المادي الذي يشغّل تطبيقًا واحدًا حوالي:",
+o:[["5% to 10%","من 5% إلى 10%"],["30% to 40%","من 30% إلى 40%"],["50%","50%"],["80% to 90%","من 80% إلى 90%"]],a:0,
+xe:"An OS runs one application at a time, so utilization is only 5%–10%.",xa:"نظام التشغيل يشغّل تطبيقًا واحدًا في كل مرة، لذلك الاستخدام 5% إلى 10% فقط.",r:"2·13"},
+{t:"t3",k:"tf",en:"Virtualization is the core of cloud computing.",ar:"المحاكاة الافتراضية هي جوهر الحوسبة السحابية.",a:false,
+xe:"False. Virtualization is a method for implementing cloud computing, not its core; it is the foundation for commercial cloud at the IaaS layer.",xa:"خطأ. المحاكاة الافتراضية وسيلة لتطبيق الحوسبة السحابية وليست جوهرها، وهي أساس الاستخدام التجاري على مستوى IaaS.",r:"2·11"},
+{t:"t3",k:"mcq",en:"Which VM characteristic states that the VMM has absolute control over all resources of the physical server?",ar:"أي خاصية من خصائص الأجهزة الافتراضية تنص على أن الـ VMM له سيطرة كاملة على كل موارد الخادم المادي؟",
+o:[["Equivalence","التكافؤ (Equivalence)"],["Efficiency","الكفاءة (Efficiency)"],["Resource control","التحكم في الموارد (Resource control)"],["Encapsulation","التغليف"]],a:2,
+xe:"The three VM characteristics are equivalence, efficiency and resource control.",xa:"الخصائص الثلاث للجهاز الافتراضي: التكافؤ، الكفاءة، التحكم في الموارد.",r:"2·15"},
+{t:"t3",k:"mcq",en:"Which company released the first virtualization product for x86 servers, in 2001?",ar:"أي شركة أطلقت أول منتج محاكاة افتراضية لخوادم x86 عام 2001؟",
+o:[["IBM","IBM"],["VMware","VMware"],["Microsoft","Microsoft"],["Red Hat","Red Hat"]],a:1,
+xe:"VMware (later acquired by EMC) released the first x86 virtualization product in 2001.",xa:"أطلقت VMware (التي استحوذت عليها EMC لاحقًا) أول منتج محاكاة لخوادم x86 عام 2001.",r:"2·11"},
+{t:"t3",k:"mcq",en:"Which of the following is NOT an advantage of virtualization?",ar:"أي مما يلي ليس من مزايا المحاكاة الافتراضية؟",
+o:[["Reducing OPEX","تقليل تكاليف التشغيل (OPEX)"],["Shortening time to market (TTM)","تقصير زمن الوصول للسوق (TTM)"],["Improving reliability","تحسين الموثوقية"],["Tightly coupling the OS to the hardware","الربط المحكم بين نظام التشغيل والعتاد"]],a:3,
+xe:"Virtualization decouples the OS from hardware. Its advantages include lower OPEX, shorter TTM, higher reliability, better utilization and DRS.",xa:"المحاكاة تفصل نظام التشغيل عن العتاد. ومن مزاياها: تقليل OPEX، تقصير TTM، تحسين الموثوقية، رفع استخدام الموارد، و DRS.",r:"2·13–14"},
+{t:"t3",k:"short",en:"Name the four virtualization characteristics and briefly explain each.",ar:"اذكر الخصائص الأربع للمحاكاة الافتراضية واشرح كل منها باختصار.",
+me:"Partition: multiple VMs run concurrently on one physical server. Isolation: VMs on the same server are isolated, so a failure or virus in one does not affect others. Encapsulation: the whole VM is stored in files independent of hardware, so it can be cloned, saved or migrated by copying files. Hardware independence: VMs use virtual hardware and can run on any server without modification.",
+ma:"التقسيم: تشغيل عدة أجهزة افتراضية في نفس الوقت على خادم مادي واحد. العزل: الأجهزة على نفس الخادم معزولة، فالعطل أو الفيروس في أحدها لا يؤثر على الباقي. التغليف: الجهاز الافتراضي كله مخزن في ملفات مستقلة عن العتاد، فيمكن نسخه أو حفظه أو ترحيله بنسخ الملفات. الاستقلال عن العتاد: الجهاز الافتراضي يستخدم عتادًا افتراضيًا ويعمل على أي خادم بدون تعديل.",r:"2·9–10"},
+// ---------- t4
+{t:"t4",k:"mcq",en:"In which architecture is the virtualization software installed and run as an application on a host OS?",ar:"في أي بنية يتم تثبيت برنامج المحاكاة وتشغيله كتطبيق على نظام تشغيل مضيف؟",
+o:[["Bare-metal virtualization","المحاكاة على العتاد مباشرة (Bare-metal)"],["Hosted virtualization","المحاكاة المستضافة (Hosted)"],["OS virtualization","محاكاة نظام التشغيل"],["Hybrid virtualization","المحاكاة الهجينة"]],a:1,
+xe:"Hosted virtualization depends on the host OS for device support and physical resource management (e.g. VMware Workstation).",xa:"المحاكاة المستضافة تعتمد على نظام التشغيل المضيف في دعم الأجهزة وإدارة الموارد (مثل VMware Workstation).",r:"2·17"},
+{t:"t4",k:"mcq",en:"Which architecture requires all virtual servers (containers) to run the same OS?",ar:"أي بنية تتطلب أن تعمل كل الخوادم الافتراضية (الحاويات) بنفس نظام التشغيل؟",
+o:[["Hosted virtualization","المحاكاة المستضافة"],["Bare-metal virtualization","المحاكاة على العتاد مباشرة"],["OS virtualization","محاكاة نظام التشغيل"],["Hybrid virtualization","المحاكاة الهجينة"]],a:2,
+xe:"OS virtualization has no separate hypervisor layer; containers share one OS, though each has its own applications and user accounts.",xa:"محاكاة نظام التشغيل لا تحتوي على طبقة Hypervisor مستقلة، والحاويات تتشارك نظام تشغيل واحد مع امتلاك كل منها تطبيقاتها وحسابات مستخدميها.",r:"2·18"},
+{t:"t4",k:"mcq",en:"Which virtualization architecture is used for Huawei's unified virtualization platform?",ar:"أي بنية محاكاة تُستخدم في منصة Huawei الموحدة للمحاكاة الافتراضية؟",
+o:[["Hosted","المستضافة"],["Bare-metal","على العتاد مباشرة (Bare-metal)"],["OS virtualization","محاكاة نظام التشغيل"],["Emulation","المحاكاة الكاملة بالمحاكي"]],a:1,
+xe:"Huawei's unified virtualization platform uses the bare-metal architecture.",xa:"منصة Huawei الموحدة تستخدم بنية Bare-metal.",r:"2·17"},
+{t:"t4",k:"mcq",en:"In hybrid virtualization, the kernel-level driver inserted into the host OS kernel acts as the:",ar:"في المحاكاة الهجينة، يعمل برنامج التشغيل المضاف إلى نواة نظام التشغيل المضيف كـ:",
+o:[["VM hardware monitor (VHM)","مراقب عتاد الجهاز الافتراضي (VHM)"],["Docker daemon","Docker daemon"],["Domain U","Domain U"],["Storage initiator","Storage initiator"]],a:0,
+xe:"The driver acts as the VHM to coordinate hardware access between VMs and the host OS; the hardware must support virtualization extensions.",xa:"يعمل كـ VHM لتنسيق الوصول للعتاد بين الأجهزة الافتراضية ونظام التشغيل المضيف، ويتطلب دعم العتاد لامتدادات المحاكاة.",r:"2·18"},
+{t:"t4",k:"mcq",en:"Which of the following is a Type 2 (hosted) hypervisor?",ar:"أي مما يلي يُعد Hypervisor من النوع الثاني (Hosted)؟",
+o:[["VMware ESXi","VMware ESXi"],["Xen","Xen"],["VMware Workstation","VMware Workstation"],["Citrix XenServer","Citrix XenServer"]],a:2,
+xe:"VMware Workstation runs as an application inside an OS (Type 2). ESXi, Xen and XenServer are bare-metal (Type 1).",xa:"VMware Workstation يعمل كتطبيق داخل نظام تشغيل (النوع الثاني). أما ESXi و Xen و XenServer فهي من النوع الأول.",r:"2·19"},
+{t:"t4",k:"tf",en:"Theoretically, Type 2 virtualization is more flexible because it is based on a common OS; for example, it supports VM nesting (running KVM inside KVM).",ar:"نظريًا، المحاكاة من النوع الثاني أكثر مرونة لأنها تعتمد على نظام تشغيل عادي، فمثلًا تدعم تداخل الأجهزة الافتراضية (تشغيل KVM داخل KVM).",a:true,
+xe:"Correct. Type 1 gives higher performance; Type 2 gives more flexibility.",xa:"صحيح. النوع الأول يعطي أداءً أعلى، والنوع الثاني يعطي مرونة أكبر.",r:"2·20"},
+{t:"t4",k:"mcq",en:"Which of the following is NOT a function of the VMM?",ar:"أي مما يلي ليس من وظائف الـ VMM؟",
+o:[["Virtualizing resources","محاكاة الموارد"],["Scheduling virtual environments","جدولة البيئات الافتراضية"],["Providing virtualization environment management interfaces","توفير واجهات إدارة البيئة الافتراضية"],["Compiling application source code","ترجمة الشيفرة المصدرية للتطبيقات"]],a:3,
+xe:"VMM functions: virtualizing resources, scheduling virtual environments, and providing management interfaces (create, delete, suspend, migrate).",xa:"وظائف الـ VMM: محاكاة الموارد، جدولة البيئات الافتراضية، وتوفير واجهات الإدارة (إنشاء، حذف، إيقاف مؤقت، ترحيل).",r:"2·23"},
+{t:"t4",k:"mcq",en:"What is the name of the KVM core kernel module?",ar:"ما اسم وحدة النواة الأساسية لـ KVM؟",
+o:[["kvm.ko","kvm.ko"],["qemu.ko","qemu.ko"],["xen.ko","xen.ko"],["virtio.ko","virtio.ko"]],a:0,
+xe:"kvm.ko is the core module that provides CPU virtualization ability and manages vCPUs and memory.",xa:"kvm.ko هي الوحدة الأساسية التي توفر محاكاة المعالج وتدير المعالجات الافتراضية والذاكرة.",r:"2·25, 2·27"},
+{t:"t4",k:"mcq",en:"On its own, the KVM kernel module provides virtualization of:",ar:"وحدة KVM في النواة توفر بمفردها محاكاة:",
+o:[["CPU and memory only","المعالج والذاكرة فقط"],["Network and disks only","الشبكة والأقراص فقط"],["All I/O devices","كل أجهزة الإدخال/الإخراج"],["Graphics only","الرسوميات فقط"]],a:0,
+xe:"KVM handles CPU and memory; QEMU simulates I/O devices such as NICs and disks. Together they form qemu-kvm.",xa:"KVM يتولى المعالج والذاكرة، و QEMU يحاكي أجهزة الإدخال/الإخراج مثل بطاقات الشبكة والأقراص. ومعًا يشكلان qemu-kvm.",r:"2·27–28"},
+{t:"t4",k:"mcq",en:"How do user-space programs such as QEMU communicate with KVM?",ar:"كيف تتواصل برامج مساحة المستخدم مثل QEMU مع KVM؟",
+o:[["Through the /dev/kvm interface using ioctl","عبر الواجهة /dev/kvm باستخدام ioctl"],["Through Domain 0","عبر Domain 0"],["Through an iSCSI link","عبر رابط iSCSI"],["Through the event channel","عبر قناة الأحداث (Event channel)"]],a:0,
+xe:"KVM exposes the /dev/kvm character device; user space accesses it with ioctl().",xa:"يعرض KVM الجهاز /dev/kvm، وتصل إليه برامج مساحة المستخدم باستخدام ioctl().",r:"2·25, 2·27"},
+{t:"t4",k:"tf",en:"In KVM, a guest VM is a common Linux process and each vCPU is a thread.",ar:"في KVM، الجهاز الافتراضي الضيف هو عملية (Process) عادية في Linux وكل معالج افتراضي (vCPU) هو خيط (Thread).",a:true,
+xe:"Correct. KVM makes full use of Linux kernel scheduling, memory management and services.",xa:"صحيح. يستفيد KVM بالكامل من جدولة نواة Linux وإدارة الذاكرة وخدماتها.",r:"2·25"},
+{t:"t4",k:"mcq",en:"In Xen, which privileged domain manages and controls other VMs and serves as the drivers/interfaces (because the hypervisor has no hardware drivers)?",ar:"في Xen، أي نطاق مميز يدير ويتحكم في الأجهزة الافتراضية الأخرى ويعمل كبرامج تشغيل وواجهات (لأن الـ Hypervisor لا يحتوي على برامج تشغيل للعتاد)؟",
+o:[["Domain U","Domain U"],["Domain 0","Domain 0"],["Domain 1","Domain 1"],["HVM guest","HVM guest"]],a:1,
+xe:"Domain 0 is privileged; Domain U are ordinary guests that cannot access hardware directly.",xa:"Domain 0 هو النطاق المميز، أما Domain U فهي أجهزة ضيفة عادية لا تصل للعتاد مباشرة.",r:"2·29–30"},
+{t:"t4",k:"mcq",en:"The Xen-based platform focuses on ____, while the KVM-based platform focuses on ____.",ar:"منصة Xen تركّز على ____، بينما منصة KVM تركّز على ____.",
+o:[["performance / security","الأداء / الأمان"],["security / performance","الأمان / الأداء"],["cost / reliability","التكلفة / الموثوقية"],["storage / networking","التخزين / الشبكات"]],a:1,
+xe:"Xen requires hypervisor authorization for shared areas (security). KVM does not, so the access path is shorter (performance).",xa:"Xen يتطلب تفويض الـ Hypervisor للمناطق المشتركة (الأمان)، بينما KVM لا يتطلبه فيكون المسار أقصر (الأداء).",r:"2·26"},
+{t:"t4",k:"mcq",en:"Which Xen interface can be used only by Domain 0 to create, destroy, suspend, recover and migrate other domains?",ar:"أي واجهة في Xen يستخدمها Domain 0 فقط لإنشاء النطاقات الأخرى وحذفها وإيقافها واستعادتها وترحيلها؟",
+o:[["Control API","Control API"],["Security hardware API","Security hardware API"],["Event channel","Event channel"],["Virtual MMU","Virtual MMU"]],a:0,
+xe:"The Control API is for Domain 0 only; the event channel is an asynchronous notification mechanism between domains.",xa:"الـ Control API خاص بـ Domain 0 فقط، أما الـ Event channel فهي آلية إشعار غير متزامنة بين النطاقات.",r:"2·31"},
+{t:"t4",k:"short",en:"Compare Type 1 and Type 2 hypervisors, giving examples of each.",ar:"قارن بين الـ Hypervisor من النوع الأول والنوع الثاني مع ذكر أمثلة لكل منهما.",
+me:"Type 1 (bare-metal): installed directly on the physical server without an underlying OS; it is a thin OS that manages hardware. Higher performance. Examples: VMware ESX/ESXi, Xen, Citrix XenServer, Microsoft Hyper-V. Type 2 (hosted): a common OS (RHEL, Ubuntu, Windows) is installed first and the hypervisor runs as a program on it. More flexible, e.g. supports VM nesting. Examples (per the slides): VMware Workstation, VirtualBox, Microsoft Virtual PC, KVM.",
+ma:"النوع الأول (Bare-metal): يُثبَّت مباشرة على الخادم المادي بدون نظام تشغيل أسفله، وهو نظام تشغيل خفيف يدير العتاد، وأداؤه أعلى. أمثلة: VMware ESX/ESXi و Xen و Citrix XenServer و Microsoft Hyper-V. النوع الثاني (Hosted): يُثبَّت نظام تشغيل عادي أولًا (RHEL أو Ubuntu أو Windows) ثم يعمل الـ Hypervisor كبرنامج عليه، وهو أكثر مرونة ويدعم مثلًا تداخل الأجهزة الافتراضية. أمثلة (حسب الشرائح): VMware Workstation و VirtualBox و Microsoft Virtual PC و KVM.",r:"2·19–20"},
+// ---------- t5
+{t:"t5",k:"mcq",en:"Containers are built on which two Linux kernel features?",ar:"تُبنى الحاويات على أي ميزتين في نواة Linux؟",
+o:[["cgroups (resource control) and namespaces (access isolation)","cgroups (التحكم في الموارد) و namespaces (عزل الوصول)"],["kvm.ko and QEMU","kvm.ko و QEMU"],["RAID and LVM","RAID و LVM"],["iSCSI and NFS","iSCSI و NFS"]],a:0,
+xe:"cgroups control resources and namespaces isolate access; Docker does not re-develop these features.",xa:"cgroups تتحكم في الموارد و namespaces تعزل الوصول، و Docker لم يُعِد تطوير هذه الميزات.",r:"2·34"},
+{t:"t5",k:"tf",en:"Docker invented container technology.",ar:"Docker هو من اخترع تقنية الحاويات.",a:false,
+xe:"False. Containers are a long-existing built-in capability of the OS kernel; Docker is more like front-end and peripheral tooling, and it is not the only container technology (e.g. Rocket).",xa:"خطأ. الحاويات قدرة مدمجة في نواة نظام التشغيل موجودة منذ زمن، و Docker أقرب لأدوات واجهة ومحيطية، وليس تقنية الحاويات الوحيدة (مثل Rocket).",r:"2·34"},
+{t:"t5",k:"mcq",en:"Docker is written in which programming language?",ar:"بأي لغة برمجة كُتب Docker؟",
+o:[["C++","C++"],["Java","Java"],["Go","Go"],["Python","Python"]],a:2,
+xe:"Docker is open source, written in Go, under the Apache 2.0 license.",xa:"Docker مفتوح المصدر، مكتوب بلغة Go، وفق ترخيص Apache 2.0.",r:"2·36"},
+{t:"t5",k:"mcq",en:"Which Docker component serves as the image repository with public and private access?",ar:"أي مكوّن في Docker يعمل كمستودع للصور بصلاحيات وصول عامة وخاصة؟",
+o:[["Docker Client","Docker Client"],["Docker Daemon","Docker Daemon"],["Docker Registry","Docker Registry"],["Dockerfile","Dockerfile"]],a:2,
+xe:"Three components: Client (user interface), Daemon (handles requests on the host), Registry (image repository).",xa:"المكونات الثلاثة: Client (واجهة المستخدم)، Daemon (يعالج الطلبات على المضيف)، Registry (مستودع الصور).",r:"2·41"},
+{t:"t5",k:"mcq",en:"What is a read-only template used to construct and run containers?",ar:"ما هو القالب للقراءة فقط الذي يُستخدم لبناء الحاويات وتشغيلها؟",
+o:[["Docker image","Docker image"],["Docker container","Docker container"],["Dockerfile","Dockerfile"],["Docker Registry","Docker Registry"]],a:0,
+xe:"The image is a read-only template; the container runs the application.",xa:"الـ Image قالب للقراءة فقط، والـ Container هو الذي يشغّل التطبيق.",r:"2·41"},
+{t:"t5",k:"mcq",en:"Which file is an instruction set that describes how to automatically create a Docker image?",ar:"أي ملف يمثل مجموعة تعليمات تصف كيفية إنشاء صورة Docker تلقائيًا؟",
+o:[["Docker image","Docker image"],["Dockerfile","Dockerfile"],["docker-compose log","docker-compose log"],["Registry index","Registry index"]],a:1,
+xe:"The three elements: container, image, and Dockerfile (the build instructions).",xa:"العناصر الثلاثة: الحاوية، والصورة، والـ Dockerfile (تعليمات البناء).",r:"2·41"},
+{t:"t5",k:"mcq",en:"Docker uses a client/server architecture. Docker Client sends requests to Docker Daemon using:",ar:"يستخدم Docker بنية عميل/خادم. يرسل Docker Client الطلبات إلى Docker Daemon باستخدام:",
+o:[["The RESTful API over HTTP","واجهة RESTful API عبر HTTP"],["iSCSI","iSCSI"],["The Xen event channel","قناة الأحداث في Xen"],["NFS","NFS"]],a:0,
+xe:"The client is a CLI program that sends RESTful API (HTTP) requests to the daemon.",xa:"العميل برنامج سطر أوامر يرسل طلبات RESTful API (عبر HTTP) إلى الـ Daemon.",r:"2·42–43"},
+{t:"t5",k:"mcq",en:"According to the comparison slide, a Docker image is typically about:",ar:"وفقًا لشريحة المقارنة، يكون حجم صورة Docker عادةً حوالي:",
+o:[["200 to 300 MB","من 200 إلى 300 ميجابايت"],["Several to dozens of GB","من عدة جيجابايت إلى عشرات الجيجابايت"],["1 TB","1 تيرابايت"],["Exactly 1 GB","1 جيجابايت بالضبط"]],a:0,
+xe:"Docker images: 200–300 MB with shared base images; VM images: several to dozens of GB.",xa:"صور Docker من 200 إلى 300 ميجابايت مع مشاركة الصور الأساسية، وصور الأجهزة الافتراضية من عدة جيجابايت لعشرات الجيجابايت.",r:"2·46"},
+{t:"t5",k:"mcq",en:"How many containers can be supported on a single machine, compared with 10 to 100 VMs?",ar:"كم عدد الحاويات التي يمكن تشغيلها على جهاز واحد، مقارنة بـ 10 إلى 100 جهاز افتراضي؟",
+o:[["About 20","حوالي 20"],["About 100","حوالي 100"],["Over 1000","أكثر من 1000"],["Exactly 500","500 بالضبط"]],a:2,
+xe:"Over 1000 containers can run on a single machine.",xa:"يمكن تشغيل أكثر من 1000 حاوية على جهاز واحد.",r:"2·46, 2·51"},
+{t:"t5",k:"tf",en:"Containers share the host OS kernel and provide weaker isolation than VMs.",ar:"الحاويات تتشارك نواة نظام التشغيل المضيف وتوفر عزلًا أضعف من الأجهزة الافتراضية.",a:true,
+xe:"Correct. VMs have strong isolation with independent guest OSs; containers share the kernel with weak isolation.",xa:"صحيح. الأجهزة الافتراضية عزلها قوي ولكل منها نظام تشغيل مستقل، أما الحاويات فتتشارك النواة وعزلها أضعف.",r:"2·46"},
+{t:"t5",k:"mcq",en:"Docker's core values include construction standardization. What provides it?",ar:"من القيم الأساسية لـ Docker توحيد البناء (Construction standardization). ما الذي يحققه؟",
+o:[["Dockerfile","Dockerfile"],["Docker engine","Docker engine"],["Container and image","الحاوية والصورة"],["Docker Registry","Docker Registry"]],a:0,
+xe:"Construction: Dockerfile. Delivery form: container and image. Running environment: engine.",xa:"البناء: Dockerfile. شكل التسليم: الحاوية والصورة. بيئة التشغيل: المحرك (Engine).",r:"2·39"},
+{t:"t5",k:"tf",en:"Containers currently support live migration.",ar:"الحاويات تدعم حاليًا الترحيل الحي (Live migration).",a:false,
+xe:"False. The slides list «containers do not support live migration» as an open issue.",xa:"خطأ. تذكر الشرائح أن الحاويات لا تدعم الترحيل الحي حاليًا كإحدى المشكلات القائمة.",r:"2·52"},
+{t:"t5",k:"mcq",en:"Which container orchestration tool had its initial release in June 2014?",ar:"أي أداة لتنسيق الحاويات (Orchestration) صدر إصدارها الأول في يونيو 2014؟",
+o:[["Kubernetes","Kubernetes"],["Docker Hub","Docker Hub"],["Mesos","Mesos"],["CoreOS","CoreOS"]],a:0,
+xe:"Kubernetes, June 2014 (initial release).",xa:"Kubernetes، يونيو 2014 (الإصدار الأول).",r:"2·54"},
+{t:"t5",k:"short",en:"Give at least four differences between containers and virtual machines.",ar:"اذكر أربعة فروق على الأقل بين الحاويات والأجهزة الافتراضية.",
+me:"Disk space: containers are small (even dozens of KB), VMs are N GB. Startup: containers start in seconds, VMs in minutes. Running: containers run directly on the host kernel and share one Linux kernel; VMs run in the hypervisor with their own guest OS. Concurrency: thousands of containers vs. dozens of VMs per host. Performance: containers are close to native processes; VMs are poorer than the host. Resource utilization: high for containers, low for VMs. Isolation: VMs are stronger.",
+ma:"المساحة: الحاويات صغيرة (حتى عشرات الكيلوبايت) والأجهزة الافتراضية بالجيجابايت. التشغيل: الحاويات تبدأ في ثوانٍ والأجهزة الافتراضية في دقائق. طريقة العمل: الحاويات تعمل مباشرة على نواة المضيف وتتشارك نواة Linux واحدة، أما الأجهزة الافتراضية فتعمل داخل الـ Hypervisor ولكل منها نظام تشغيل ضيف. العدد: آلاف الحاويات مقابل عشرات الأجهزة الافتراضية على المضيف. الأداء: الحاويات قريبة من أداء العمليات الأصلية، والأجهزة الافتراضية أقل من المضيف. استخدام الموارد: مرتفع للحاويات ومنخفض للأجهزة الافتراضية. العزل: أقوى في الأجهزة الافتراضية.",r:"2·46, 2·51"},
+// ---------- t6
+{t:"t6",k:"mcq",en:"Storage virtualization abstracts resources on storage devices into:",ar:"محاكاة التخزين تحوّل الموارد الموجودة على أجهزة التخزين إلى:",
+o:[["Data stores","مخازن بيانات (Data stores)"],["VLANs","شبكات VLAN"],["Docker images","صور Docker"],["Physical disks","أقراص مادية"]],a:0,
+xe:"A VM is stored as a set of files in a directory on a data store, a logical container similar to a file system.",xa:"يُخزَّن الجهاز الافتراضي كمجموعة ملفات في مجلد على مخزن بيانات، وهو حاوية منطقية تشبه نظام الملفات.",r:"3·4"},
+{t:"t6",k:"mcq",en:"Which data store file system format is a high-performance file system optimized for storing VMs?",ar:"أي صيغة نظام ملفات لمخازن البيانات هي نظام ملفات عالي الأداء ومحسّن لتخزين الأجهزة الافتراضية؟",
+o:[["VIMS","VIMS"],["NFS","NFS"],["EXT4","EXT4"],["NTFS","NTFS"]],a:0,
+xe:"VIMS is optimized for VMs and works on local or shared SCSI-based storage (FC, FCoE, iSCSI).",xa:"VIMS محسّن للأجهزة الافتراضية ويعمل على تخزين محلي أو مشترك قائم على SCSI (مثل FC و FCoE و iSCSI).",r:"3·4"},
+{t:"t6",k:"mcq",en:"Which NFS protocol version does FusionCompute support?",ar:"أي إصدار من بروتوكول NFS يدعمه FusionCompute؟",
+o:[["V2","V2"],["V3","V3"],["V4","V4"],["V4.1","V4.1"]],a:1,
+xe:"FusionCompute supports NFS V3, running on NAS devices.",xa:"يدعم FusionCompute الإصدار V3 من NFS، ويعمل على أجهزة NAS.",r:"3·4"},
+{t:"t6",k:"mcq",en:"How does IP SAN connect to hosts?",ar:"كيف يتصل IP SAN بالمضيفات (Hosts)؟",
+o:[["Through iSCSI links","عبر روابط iSCSI"],["Through optical fiber channels","عبر قنوات الألياف الضوئية"],["Through SMI-S APIs","عبر واجهات SMI-S"],["Through NFS mounts","عبر تحميل NFS"]],a:0,
+xe:"IP SAN: iSCSI. FC SAN: optical fiber channels. Advanced SAN: SMI-S APIs. NAS: NFS shared directory.",xa:"IP SAN: عبر iSCSI. FC SAN: عبر الألياف الضوئية. Advanced SAN: عبر SMI-S. NAS: عبر مجلد مشترك NFS.",r:"3·9"},
+{t:"t6",k:"mcq",en:"Advanced SAN scans and manages disks through:",ar:"يقوم Advanced SAN بفحص الأقراص وإدارتها عبر:",
+o:[["SMI-S APIs","واجهات SMI-S"],["NFS","NFS"],["Fibre Channel only","Fibre Channel فقط"],["Docker Registry","Docker Registry"]],a:0,
+xe:"SMI-S is a standard management API from SNIA for vendor-neutral SAN management.",xa:"SMI-S واجهة إدارة قياسية من SNIA لإدارة شبكات SAN بشكل محايد بين المصنّعين.",r:"3·9"},
+{t:"t6",k:"mcq",en:"Which storage resource type does NOT support virtualization but DOES support storage detachment?",ar:"أي نوع من موارد التخزين لا يدعم المحاكاة الافتراضية لكنه يدعم فصل التخزين (Storage detachment)؟",
+o:[["IP SAN","IP SAN"],["NAS","NAS"],["Advanced SAN","Advanced SAN"],["Local disk","القرص المحلي"]],a:2,
+xe:"Advanced SAN: virtualization No, detachment Yes. IP SAN, FC SAN, NAS and local disk: virtualization Yes, detachment No.",xa:"Advanced SAN: المحاكاة لا، الفصل نعم. أما IP SAN و FC SAN و NAS والقرص المحلي: المحاكاة نعم، الفصل لا.",r:"3·10"},
+{t:"t6",k:"mcq",en:"Which storage resource type supports BOTH virtualization and storage detachment?",ar:"أي نوع من موارد التخزين يدعم المحاكاة الافتراضية وفصل التخزين معًا؟",
+o:[["FusionStorage","FusionStorage"],["FC SAN","FC SAN"],["NAS","NAS"],["Advanced SAN","Advanced SAN"]],a:0,
+xe:"FusionStorage (storage pool over TCP/IP) supports both.",xa:"FusionStorage (مجمع تخزين عبر TCP/IP) يدعم الاثنين.",r:"3·10"},
+{t:"t6",k:"tf",en:"NAS has a file operation and management system, while SAN does not.",ar:"يمتلك NAS نظامًا لعمليات الملفات وإدارتها، بينما لا يمتلكه SAN.",a:true,
+xe:"Correct. SAN only provides a dedicated fast back-end storage channel; NAS manages files and sharing through a common interface.",xa:"صحيح. SAN يوفر فقط قناة تخزين خلفية سريعة ومخصصة، بينما NAS يدير الملفات والمشاركة عبر واجهة مشتركة.",r:"3·18"},
+{t:"t6",k:"mcq",en:"A SAN architecture that uses the iSCSI protocol is called:",ar:"بنية SAN التي تستخدم بروتوكول iSCSI تسمى:",
+o:[["FC SAN","FC SAN"],["IP SAN","IP SAN"],["NAS","NAS"],["DAS","DAS"]],a:1,
+xe:"FC protocol → FC SAN; iSCSI → IP SAN; FCoE is also used when integrating SAN and LAN.",xa:"بروتوكول FC ← FC SAN، و iSCSI ← IP SAN، ويُستخدم FCoE أيضًا عند دمج SAN و LAN.",r:"3·14"},
+{t:"t6",k:"mcq",en:"Which IP SAN networking mode avoids a single point of failure on the Ethernet switch?",ar:"أي نمط شبكي في IP SAN يتجنب نقطة الفشل الوحيدة على مبدل Ethernet؟",
+o:[["Direct connection","الاتصال المباشر"],["Single-switching","التبديل الأحادي"],["Dual-switching","التبديل المزدوج"],["Point-to-point FC","FC من نقطة لنقطة"]],a:2,
+xe:"Dual-switching connects hosts to storage through multiple paths. Single-switching has a single point of failure on the switch; direct connection makes sharing hard.",xa:"التبديل المزدوج يربط المضيف بالتخزين عبر مسارات متعددة. التبديل الأحادي فيه نقطة فشل على المبدل، والاتصال المباشر يصعّب المشاركة.",r:"3·16"},
+{t:"t6",k:"tf",en:"FTP file service belongs to NAS because it lets you access the original file directly without copying it locally.",ar:"خدمة FTP تُعد من NAS لأنها تتيح الوصول للملف الأصلي مباشرة دون نسخه محليًا.",a:false,
+xe:"False. FTP only works after the file is transferred to a local directory; NFS lets you access the original file directly. That is why FTP is not NAS.",xa:"خطأ. FTP لا يعمل إلا بعد نقل الملف إلى مجلد محلي، بينما NFS يتيح الوصول للملف الأصلي مباشرة، ولذلك FTP لا يُعد NAS.",r:"3·18"},
+{t:"t6",k:"mcq",en:"FusionStorage provides which types of storage services?",ar:"ما أنواع خدمات التخزين التي يوفرها FusionStorage؟",
+o:[["Block only","الكتل (Block) فقط"],["File only","الملفات فقط"],["Block, file and object","الكتل والملفات والكائنات (Block, File, Object)"],["Tape and optical","الأشرطة والأقراص الضوئية"]],a:2,
+xe:"FusionStorage builds a fully distributed pool from x86 servers and provides block, file and object storage.",xa:"يبني FusionStorage مجمعًا موزعًا بالكامل من خوادم x86 ويوفر تخزين الكتل والملفات والكائنات.",r:"3·22"},
+{t:"t6",k:"mcq",en:"FusionStorage object storage APIs are compatible with:",ar:"واجهات تخزين الكائنات في FusionStorage متوافقة مع:",
+o:[["Amazon S3 and OpenStack Swift","Amazon S3 و OpenStack Swift"],["NFS and CIFS","NFS و CIFS"],["SCSI and iSCSI","SCSI و iSCSI"],["HDFS only","HDFS فقط"]],a:0,
+xe:"Block: SCSI/iSCSI. File: NFS, CIFS, FTP, HDFS. Object: Amazon S3 and OpenStack Swift.",xa:"الكتل: SCSI و iSCSI. الملفات: NFS و CIFS و FTP و HDFS. الكائنات: Amazon S3 و OpenStack Swift.",r:"3·22"},
+{t:"t6",k:"short",en:"What is the main difference between SAN and NAS? Mention the typical protocols of each.",ar:"ما الفرق الرئيسي بين SAN و NAS؟ اذكر البروتوكولات المعتادة لكل منهما.",
+me:"SAN is a dedicated, high-performance private network between servers and storage, optimized for raw data blocks; it has no file system and only provides a fast back-end storage channel. Protocols: SCSI, FC (FC SAN), iSCSI (IP SAN), FCoE. NAS is a file server plus storage connected to the LAN with its own optimized file system; it handles file operations, management and sharing. Protocols: NFS, CIFS (also FTP, HTTP for management). They do not conflict and can coexist.",
+ma:"SAN شبكة خاصة مخصصة عالية الأداء بين الخوادم والتخزين، محسّنة لنقل كتل البيانات الخام، ولا تحتوي على نظام ملفات بل توفر قناة تخزين خلفية سريعة فقط. بروتوكولاتها: SCSI و FC (في FC SAN) و iSCSI (في IP SAN) و FCoE. أما NAS فهو خادم ملفات مع تخزين متصل بالشبكة المحلية وله نظام ملفات محسّن، ويتولى عمليات الملفات وإدارتها ومشاركتها. بروتوكولاته: NFS و CIFS (وأيضًا FTP و HTTP للإدارة). ولا يتعارضان ويمكن أن يتواجدا معًا.",r:"3·11, 3·14, 3·18–19"},
+// ---------- t7
+{t:"t7",k:"mcq",en:"In the Huawei cloud storage model, a LUN assigned by a SAN device is an example of a:",ar:"في نموذج التخزين السحابي من Huawei، الـ LUN المخصص من جهاز SAN هو مثال على:",
+o:[["Storage resource","مورد تخزين (Storage resource)"],["Storage device","جهاز تخزين (Storage device)"],["Data store","مخزن بيانات (Data store)"],["Virtual disk","قرص افتراضي"]],a:1,
+xe:"Storage resource (e.g. IP SAN) → storage device (LUN, storage pool, NAS shared directory) → data store.",xa:"مورد التخزين (مثل IP SAN) ← جهاز التخزين (LUN أو مجمع تخزين أو مجلد NAS مشترك) ← مخزن البيانات.",r:"3·6"},
+{t:"t7",k:"tf",en:"A single storage device can contain several data stores.",ar:"يمكن لجهاز تخزين واحد أن يحتوي على عدة مخازن بيانات.",a:false,
+xe:"False. A data store corresponds to one storage device, and a storage device has only one data store.",xa:"خطأ. كل مخزن بيانات يقابل جهاز تخزين واحدًا، وجهاز التخزين له مخزن بيانات واحد فقط.",r:"3·6, 3·31"},
+{t:"t7",k:"tf",en:"A data store can be associated with multiple hosts, and a host can use multiple data stores.",ar:"يمكن ربط مخزن البيانات بعدة مضيفات، ويمكن للمضيف استخدام عدة مخازن بيانات.",a:true,
+xe:"Correct.",xa:"صحيح.",r:"3·31"},
+{t:"t7",k:"mcq",en:"Attaching LUNs on SAN storage directly to a VM as disks, without creating a virtual disk, is called:",ar:"ربط الـ LUN الموجودة على تخزين SAN مباشرة بالجهاز الافتراضي كأقراص دون إنشاء قرص افتراضي يسمى:",
+o:[["Thin provisioning","Thin provisioning"],["RDM (Raw Device Mapping)","RDM (ربط الجهاز الخام)"],["Linked clone","Linked clone"],["Storage detachment","Storage detachment"]],a:1,
+xe:"RDM maps raw devices to VMs so VM disks can receive SCSI commands; used for key services such as databases.",xa:"RDM يربط الأجهزة الخام بالأجهزة الافتراضية بحيث تستقبل الأقراص أوامر SCSI، ويُستخدم في الخدمات الحرجة مثل قواعد البيانات.",r:"3·5, 3·34"},
+{t:"t7",k:"mcq",en:"Which of the following is NOT supported by RDM VMs?",ar:"أي مما يلي لا تدعمه الأجهزة الافتراضية من نوع RDM؟",
+o:[["Handling SCSI commands","معالجة أوامر SCSI"],["Running Red Hat Enterprise Linux 6.1 64-bit","تشغيل Red Hat Enterprise Linux 6.1 بنظام 64-bit"],["Thin provisioning","Thin provisioning"],["Direct attachment of a SAN LUN","الربط المباشر لـ LUN من SAN"]],a:2,
+xe:"RDM VMs do not support linked cloning, thin provisioning, snapshots, disk expansion, live storage migration, iCache, disk backup or conversion to template.",xa:"أجهزة RDM لا تدعم: Linked cloning، Thin provisioning، اللقطات، توسيع القرص، الترحيل الحي للتخزين، iCache، النسخ الاحتياطي للقرص، أو التحويل إلى قالب.",r:"3·34"},
+{t:"t7",k:"tf",en:"Non-virtualized data stores provide higher storage performance than virtualized data stores.",ar:"مخازن البيانات غير الافتراضية توفر أداء تخزين أعلى من مخازن البيانات الافتراضية.",a:true,
+xe:"Correct, but (except FusionStorage, Advanced SAN and local RAM disk) they do not support advanced storage functions.",xa:"صحيح، لكنها (باستثناء FusionStorage و Advanced SAN وقرص RAM المحلي) لا تدعم وظائف التخزين المتقدمة.",r:"3·33"},
+{t:"t7",k:"mcq",en:"Which data store type supports snapshots, linked clone, disk capacity expansion, live storage migration and thin-provisioned disks?",ar:"أي نوع من مخازن البيانات يدعم اللقطات و Linked clone وتوسيع سعة القرص والترحيل الحي للتخزين والأقراص بنمط Thin provisioning؟",
+o:[["Virtualized data store","مخزن بيانات افتراضي"],["Non-virtualized data store","مخزن بيانات غير افتراضي"],["RDM data store","مخزن بيانات RDM"],["None of these","لا شيء مما سبق"]],a:0,
+xe:"The virtualized data store supports these advanced functions.",xa:"مخزن البيانات الافتراضي هو الذي يدعم هذه الوظائف المتقدمة.",r:"3·32"},
+{t:"t7",k:"mcq",en:"A disk that can be used by multiple VMs is a:",ar:"القرص الذي يمكن استخدامه من عدة أجهزة افتراضية هو:",
+o:[["Common disk","قرص عادي (Common)"],["Shared disk","قرص مشترك (Shared)"],["RDM disk","قرص RDM"],["Logical drive","Logical drive"]],a:1,
+xe:"Common disk: one VM only. Shared disk: multiple VMs.",xa:"القرص العادي: لجهاز افتراضي واحد فقط. القرص المشترك: لعدة أجهزة.",r:"3·36–37"},
+{t:"t7",k:"mcq",en:"Which disk configuration mode allocates all space and zeros out remaining data during creation, gives the best performance, and is recommended for system disks?",ar:"أي نمط لإعداد القرص يخصص كل المساحة ويمسح البيانات المتبقية بالأصفار أثناء الإنشاء، ويعطي أفضل أداء، ويُوصى به لأقراص النظام؟",
+o:[["Common","Common"],["Thin provisioning","Thin provisioning"],["Thick provisioning lazy zeroed","Thick provisioning lazy zeroed"],["Independent & nonpersistent","Independent & nonpersistent"]],a:0,
+xe:"Common mode: best performance but possibly longer creation time; recommended for system disks.",xa:"نمط Common: أفضل أداء لكن قد يستغرق إنشاؤه وقتًا أطول، ويُوصى به لأقراص النظام.",r:"3·38"},
+{t:"t7",k:"mcq",en:"In which disk mode are changes written immediately but discarded after the VM is stopped or restored from a snapshot?",ar:"في أي نمط قرص تُكتب التغييرات فورًا لكنها تُلغى بعد إيقاف الجهاز الافتراضي أو استعادته من لقطة؟",
+o:[["Dependent","Dependent"],["Independent & persistent","Independent & persistent"],["Independent & nonpersistent","Independent & nonpersistent"],["Common","Common"]],a:2,
+xe:"Independent & nonpersistent discards changes after stop or snapshot restore.",xa:"نمط Independent & nonpersistent يلغي التغييرات بعد الإيقاف أو الاستعادة من لقطة.",r:"3·38"},
+{t:"t7",k:"mcq",en:"In thick provisioning lazy zeroed mode, when is the remaining data on the physical device zeroed out?",ar:"في نمط Thick provisioning lazy zeroed، متى يتم مسح البيانات المتبقية على الجهاز المادي بالأصفار؟",
+o:[["During disk creation","أثناء إنشاء القرص"],["On first data write from the VM, as required","عند أول كتابة للبيانات من الجهاز الافتراضي حسب الحاجة"],["Never","أبدًا"],["Only when the VM is deleted","عند حذف الجهاز الافتراضي فقط"]],a:1,
+xe:"All space is allocated at creation, but zeroing happens on first write; creation is faster than common, and I/O performance is between common and thin.",xa:"تُخصَّص كل المساحة عند الإنشاء لكن المسح يتم عند أول كتابة، فالإنشاء أسرع من Common، والأداء بين Common و Thin.",r:"3·38"},
+{t:"t7",k:"short",en:"Explain the three disk modes: Dependent, Independent & persistent, and Independent & nonpersistent.",ar:"اشرح أنماط القرص الثلاثة: Dependent و Independent & persistent و Independent & nonpersistent.",
+me:"Dependent: the disk is included in VM snapshots. Independent & persistent: changes are immediately and permanently written to the disk and are not affected by snapshots; no snapshot is taken of the disk and it is not restored when the VM is restored from a snapshot. Independent & nonpersistent: changes are written immediately but discarded after the VM is stopped or restored from a snapshot.",
+ma:"Dependent: القرص يُضمَّن في لقطات الجهاز الافتراضي. Independent & persistent: التغييرات تُكتب فورًا وبشكل دائم ولا تتأثر باللقطات، فلا تُؤخذ لقطة للقرص ولا يُستعاد عند استعادة الجهاز من لقطة. Independent & nonpersistent: التغييرات تُكتب فورًا لكنها تُلغى بعد إيقاف الجهاز أو استعادته من لقطة.",r:"3·38"},
+// ---------- t8
+{t:"t8",k:"mcq",en:"Four 300 GB physical disks are put in a RAID 5 group. What is the usable capacity?",ar:"أربعة أقراص مادية سعة كل منها 300 جيجابايت في مجموعة RAID 5. ما السعة القابلة للاستخدام؟",
+o:[["1.2 TB","1.2 تيرابايت"],["900 GB","900 جيجابايت"],["600 GB","600 جيجابايت"],["300 GB","300 جيجابايت"]],a:1,
+xe:"RAID 5 uses the space of one disk for parity: 3 × 300 GB = 900 GB.",xa:"RAID 5 يستخدم مساحة قرص واحد للتماثل (Parity): 3 × 300 = 900 جيجابايت.",r:"3·41"},
+{t:"t8",k:"mcq",en:"A LUN consists of:",ar:"يتكون الـ LUN من:",
+o:[["A segment of the storage capacity of a RAID group, mapped to hosts","جزء من سعة تخزين مجموعة RAID ويُربط بالمضيفات"],["Several RAID groups combined into one OS","عدة مجموعات RAID مدمجة في نظام تشغيل"],["A Docker image layer","طبقة من صورة Docker"],["A physical NIC","بطاقة شبكة مادية"]],a:0,
+xe:"Physical disks form a RAID group; a LUN is (a segment of) its capacity, mapped to hosts and available to the OS.",xa:"الأقراص المادية تكوّن مجموعة RAID، والـ LUN هو جزء من سعتها يُربط بالمضيفات ويصبح متاحًا لنظام التشغيل.",r:"3·40"},
+{t:"t8",k:"mcq",en:"A Logical Drive (LD) is a logical disk managed by the storage system that has:",ar:"الـ Logical Drive (LD) قرص منطقي يديره نظام التخزين ويكون له:",
+o:[["One-to-one mapping with physical hard disks","ربط واحد لواحد مع الأقراص المادية"],["Many-to-one mapping with LUNs","ربط متعدد لواحد مع LUN"],["No relation to physical disks","لا علاقة له بالأقراص المادية"],["A mapping to VLANs","ربط مع شبكات VLAN"]],a:0,
+xe:"An LD maps one-to-one with a physical hard disk.",xa:"الـ LD يرتبط ارتباطًا واحدًا لواحد مع قرص مادي.",r:"3·42"},
+{t:"t8",k:"tf",en:"A volume is an internal management object in the storage system, while a LUN is its external implementation that can be mapped directly to hosts.",ar:"الـ Volume كائن إدارة داخلي في نظام التخزين، بينما الـ LUN هو تطبيقه الخارجي الذي يمكن ربطه مباشرة بالمضيفات.",a:true,
+xe:"Correct. A storage pool provides space; a volume organizes Extents and Grains; a LUN is mapped to hosts for reading and writing.",xa:"صحيح. مجمع التخزين يوفر المساحة، والـ Volume ينظم وحدات Extent و Grain، والـ LUN يُربط بالمضيفات للقراءة والكتابة.",r:"3·43"},
+{t:"t8",k:"mcq",en:"When the storage resource type is IP SAN, Advanced SAN or FusionStorage, what must be done before adding storage resources?",ar:"عندما يكون نوع مورد التخزين IP SAN أو Advanced SAN أو FusionStorage، ما الذي يجب عمله قبل إضافة موارد التخزين؟",
+o:[["Add a storage port to the host","إضافة منفذ تخزين (Storage port) للمضيف"],["Create a Docker container","إنشاء حاوية Docker"],["Convert the VM to a template","تحويل الجهاز الافتراضي إلى قالب"],["Delete all data stores","حذف كل مخازن البيانات"]],a:0,
+xe:"Add a host storage port first: Computing > host > Configuration > System Port > Add Storage Port.",xa:"يجب إضافة منفذ تخزين للمضيف أولًا: Computing ثم المضيف ثم Configuration ثم System Port ثم Add Storage Port.",r:"3·45–46"},
+{t:"t8",k:"mcq",en:"What is the creation process for local storage or raw device mapping storage?",ar:"ما خطوات الإنشاء للتخزين المحلي أو تخزين RDM؟",
+o:[["Scan storage devices → Add data stores → Create disks","فحص أجهزة التخزين ← إضافة مخازن البيانات ← إنشاء الأقراص"],["Create disks → Add data stores → Scan devices","إنشاء الأقراص ← إضافة مخازن البيانات ← فحص الأجهزة"],["Add data stores → Create disks → Scan devices","إضافة مخازن البيانات ← إنشاء الأقراص ← فحص الأجهزة"],["Create a VM template first","إنشاء قالب جهاز افتراضي أولًا"]],a:0,
+xe:"Local/RDM: scan storage devices, add data stores, create disks. Shared types (IP SAN, FC SAN, Advanced SAN, NAS, FusionStorage) start by adding storage resources to the site.",xa:"التخزين المحلي و RDM: فحص الأجهزة ثم إضافة مخازن البيانات ثم إنشاء الأقراص. أما الأنواع المشتركة فتبدأ بإضافة موارد التخزين إلى الموقع.",r:"3·45"},
+{t:"t8",k:"tf",en:"A VM can be migrated between two hosts only when the data store providing its disks is added to both hosts.",ar:"لا يمكن ترحيل جهاز افتراضي بين مضيفين إلا إذا كان مخزن البيانات الذي يوفر أقراصه مضافًا إلى المضيفين معًا.",a:true,
+xe:"Correct.",xa:"صحيح.",r:"3·52"},
+{t:"t8",k:"short",en:"Describe the four-step procedure FusionCompute follows to access and use storage resources (e.g. IP SAN).",ar:"صف الخطوات الأربع التي يتبعها FusionCompute للوصول إلى موارد التخزين واستخدامها (مثل IP SAN).",
+me:"1) Add storage resources (e.g. IP SAN) on FusionCompute and configure the host initiator on the storage device. 2) After the host is associated with the storage resources, scan the storage devices to find the LUNs of the IP SAN. 3) Select the storage device and add it as a virtualized data store. 4) Create volumes and snapshots on the data store.",
+ma:"1) إضافة موارد التخزين (مثل IP SAN) على FusionCompute وإعداد الـ Initiator الخاص بالمضيف على جهاز التخزين. 2) بعد ربط المضيف بموارد التخزين، فحص أجهزة التخزين لاكتشاف الـ LUN الخاصة بـ IP SAN. 3) اختيار جهاز التخزين وإضافته كمخزن بيانات افتراضي. 4) إنشاء الأقراص (Volumes) واللقطات على مخزن البيانات.",r:"3·7"}
+];
+
+const PDOCS=[["Cloud introduction","مقدمة الحوسبة السحابية"],["Containers on AWS & Kubernetes overview","الحاويات على AWS ونظرة على Kubernetes"],["Kubernetes L2","Kubernetes – المستوى الثاني"],["Persistent Volume","Persistent Volume"]];
+const PTOPICS=[
+{id:"p1",en:"Cloning, snapshots & storage types",ar:"النسخ واللقطات وأنواع التخزين",doc:1},
+{id:"p2",en:"Microservices, orchestration & AWS (ECS, Fargate, EKS)",ar:"الخدمات المصغّرة والتنسيق و AWS (ECS و Fargate و EKS)",doc:2},
+{id:"p3",en:"Kubernetes architecture & objects",ar:"بنية Kubernetes ومكوّناته",doc:2},
+{id:"p4",en:"Minikube & kubectl commands",ar:"Minikube وأوامر kubectl",doc:"2, 3"},
+{id:"p5",en:"YAML: Secret, ConfigMap, Deployment, Service",ar:"ملفات YAML: Secret و ConfigMap و Deployment و Service",doc:"2, 3"},
+{id:"p6",en:"Practical example: WebApp + MongoDB",ar:"المثال العملي: WebApp مع MongoDB",doc:3},
+{id:"p7",en:"Persistent Volumes & Claims",ar:"Persistent Volume و PVC",doc:4},
+{id:"p8",en:"Container resources & HPA",ar:"موارد الحاويات و HPA",doc:4}
+];
+const PQ=[
+// ---------- p1
+{t:"p1",k:"mcq",en:"Which cloning method creates a new VM without copying the disk, by spawning a delta disk?",ar:"أي طريقة نسخ تنشئ جهازًا افتراضيًا جديدًا بدون نسخ القرص، عن طريق إنشاء قرص فروقات (Delta disk)؟",
+o:[["Linked clone","Linked clone"],["Full clone","Full clone"],["RDM","RDM"],["Thick provisioning","Thick provisioning"]],a:0,
+xe:"Linked clone: no disk copy, a delta disk is spawned. Full clone: the entire disk is copied into a new independent VM.",xa:"Linked clone: لا يتم نسخ القرص بل يُنشأ قرص فروقات. Full clone: يُنسخ القرص كاملًا لجهاز افتراضي مستقل.",r:"1·5"},
+{t:"p1",k:"tf",en:"A full clone copies the entire disk and produces a new independent VM.",ar:"الـ Full clone ينسخ القرص كاملًا وينتج جهازًا افتراضيًا جديدًا مستقلًا.",a:true,
+xe:"Correct (e.g. 20 GB → 20 GB).",xa:"صحيح (مثلًا 20 جيجابايت تصبح 20 جيجابايت).",r:"1·5"},
+{t:"p1",k:"mcq",en:"VM snapshots store all VM data using:",ar:"تخزّن لقطات الجهاز الافتراضي (VM snapshot) كل بياناته باستخدام:",
+o:[["Delta disk and memory snapshots","قرص الفروقات ولقطات الذاكرة"],["A full copy of every disk each time","نسخة كاملة من كل قرص في كل مرة"],["Docker images","صور Docker"],["ConfigMaps","ConfigMaps"]],a:0,
+xe:"Snapshots use delta disks and memory snapshots; they support backup of a running VM and restoration of any VM.",xa:"اللقطات تستخدم أقراص الفروقات ولقطات الذاكرة، وتدعم النسخ الاحتياطي لجهاز يعمل واستعادة أي جهاز.",r:"1·7"},
+{t:"p1",k:"tf",en:"VM snapshots support backup of a VM while it is running.",ar:"لقطات الجهاز الافتراضي تدعم النسخ الاحتياطي للجهاز أثناء تشغيله.",a:true,
+xe:"Correct. Main scenario: VM data backup and restoration.",xa:"صحيح. الاستخدام الأساسي: النسخ الاحتياطي لبيانات الجهاز واستعادتها.",r:"1·7"},
+{t:"p1",k:"mcq",en:"«Shared storage over a dedicated network, raw storage, fast but costly» describes:",ar:"عبارة «تخزين مشترك عبر شبكة مخصصة، تخزين خام، سريع لكنه مكلف» تصف:",
+o:[["SAN","SAN"],["NAS","NAS"],["DAS","DAS"],["Local disk","القرص المحلي"]],a:0,
+xe:"SAN: dedicated network (e.g. Fibre Channel switch), raw storage, fast but costly.",xa:"SAN: شبكة مخصصة (مثل مبدل Fibre Channel)، تخزين خام، سريع لكنه مكلف.",r:"1·15"},
+{t:"p1",k:"mcq",en:"Which description matches NAS?",ar:"أي وصف ينطبق على NAS؟",
+o:[["Shared storage over a shared network, with a file system and easier management","تخزين مشترك عبر شبكة مشتركة، بنظام ملفات وإدارة أسهل"],["Raw block storage over a dedicated Fibre Channel network","تخزين كتل خام عبر شبكة Fibre Channel مخصصة"],["Disks attached directly inside one server only","أقراص متصلة مباشرة داخل خادم واحد فقط"],["Memory-only storage","تخزين في الذاكرة فقط"]],a:0,
+xe:"NAS: shared network, file system, easier management.",xa:"NAS: شبكة مشتركة، نظام ملفات، إدارة أسهل.",r:"1·15"},
+{t:"p1",k:"mcq",en:"LVM (Logical Volume Manager) allows combining partitions and entire hard drives into:",ar:"يسمح LVM بدمج الأقسام (Partitions) والأقراص الكاملة في:",
+o:[["Volume Groups","Volume Groups"],["Pods","Pods"],["RAID controllers","وحدات تحكم RAID"],["VLANs","VLANs"]],a:0,
+xe:"Physical drives/partitions → Physical Volumes → Volume Group.",xa:"الأقراص أو الأقسام ← Physical Volumes ← Volume Group.",r:"1·18"},
+{t:"p1",k:"short",en:"Compare full clone and linked clone.",ar:"قارن بين Full clone و Linked clone.",
+me:"Full clone: the entire disk is copied, producing a new independent VM that uses the same space again (20 GB → another 20 GB). Linked clone: no disk copy; the new VM shares the parent's disk and only a delta disk is created for its changes, so it is faster and uses less space but depends on the parent disk.",
+ma:"Full clone: يُنسخ القرص كاملًا فينتج جهاز افتراضي جديد مستقل يستهلك نفس المساحة مرة أخرى (20 جيجابايت تصبح 20 أخرى). Linked clone: لا يُنسخ القرص، بل يشارك الجهاز الجديد قرص الأصل ويُنشأ له قرص فروقات للتغييرات فقط، فيكون أسرع وأقل استهلاكًا للمساحة لكنه يعتمد على قرص الأصل.",r:"1·5"},
+// ---------- p2
+{t:"p2",k:"mcq",en:"Which statement describes a microservices architecture?",ar:"أي عبارة تصف بنية الخدمات المصغّرة (Microservices)؟",
+o:[["The application is broken into smaller, independently deployable services that communicate through well-defined APIs","التطبيق مقسّم لخدمات أصغر تُنشر بشكل مستقل وتتواصل عبر واجهات API محددة"],["The whole application is built and deployed as one single artifact","التطبيق كله يُبنى ويُنشر كوحدة واحدة"],["All layers share one database process inside one binary","كل الطبقات تتشارك عملية قاعدة بيانات واحدة داخل ملف تنفيذي واحد"],["The UI and business logic must be written in the same language","الواجهة ومنطق العمل لازم يتكتبوا بنفس اللغة"]],a:0,
+xe:"Monolithic = one tightly integrated unit deployed as a single artifact. Microservices = small independent services talking over HTTP or message queues.",xa:"البنية الموحدة (Monolithic) وحدة واحدة متكاملة تُنشر كقطعة واحدة. الخدمات المصغّرة خدمات صغيرة مستقلة تتواصل عبر HTTP أو طوابير الرسائل.",r:"2·4"},
+{t:"p2",k:"mcq",en:"Which is NOT a key characteristic of microservices?",ar:"أي مما يلي ليس من الخصائص الأساسية للخدمات المصغّرة؟",
+o:[["Modularity","النمطية (Modularity)"],["Loose coupling","الاقتران الضعيف (Loose coupling)"],["Technology diversity","تنوع التقنيات"],["Deployment as a single tightly coupled artifact","النشر كقطعة واحدة مترابطة بإحكام"]],a:3,
+xe:"Key characteristics: modularity, loose coupling, scalability, technology diversity.",xa:"الخصائص الأساسية: النمطية، الاقتران الضعيف، قابلية التوسع، تنوع التقنيات.",r:"2·5"},
+{t:"p2",k:"mcq",en:"Which benefit of microservices limits the impact of failures by isolating them to individual services?",ar:"أي ميزة من مزايا الخدمات المصغّرة تحد من تأثير الأعطال بعزلها داخل خدمات منفردة؟",
+o:[["Fault isolation","عزل الأعطال (Fault isolation)"],["Agility","الرشاقة (Agility)"],["Flexibility","المرونة (Flexibility)"],["Technology lock-in","الارتباط بتقنية واحدة"]],a:0,
+xe:"Fault isolation reduces the risk of cascading failures.",xa:"عزل الأعطال يقلل خطر الأعطال المتتالية.",r:"2·6"},
+{t:"p2",k:"tf",en:"Operational overhead is one of the challenges of microservices.",ar:"العبء التشغيلي (Operational overhead) من تحديات الخدمات المصغّرة.",a:true,
+xe:"Correct. Challenges: complexity, distributed-systems challenges, operational overhead.",xa:"صحيح. التحديات: التعقيد، تحديات الأنظمة الموزعة، العبء التشغيلي.",r:"2·7"},
+{t:"p2",k:"mcq",en:"Which of the following is NOT something container orchestration tools offer?",ar:"أي مما يلي لا توفره أدوات تنسيق الحاويات (Container orchestration)؟",
+o:[["High availability / no downtime","إتاحة عالية بدون توقف"],["Scalability / high performance","قابلية التوسع وأداء عالٍ"],["Disaster recovery (backup and restore)","التعافي من الكوارث (نسخ واستعادة)"],["Writing the application's business logic","كتابة منطق عمل التطبيق"]],a:3,
+xe:"Orchestration tools offer high availability, scalability and disaster recovery.",xa:"أدوات التنسيق توفر الإتاحة العالية وقابلية التوسع والتعافي من الكوارث.",r:"2·14"},
+{t:"p2",k:"mcq",en:"How does Amazon ECS communicate with and manage the EC2 instances in its cluster?",ar:"كيف يتواصل Amazon ECS مع أجهزة EC2 في الـ Cluster ويديرها؟",
+o:[["Through the ECS agent installed on each EC2 instance","عبر ECS agent المثبّت على كل جهاز EC2"],["Through kubelet","عبر kubelet"],["Through etcd","عبر etcd"],["Through a NodePort Service","عبر Service من نوع NodePort"]],a:0,
+xe:"Each EC2 instance runs Docker and the ECS agent.",xa:"كل جهاز EC2 يشغّل Docker و ECS agent.",r:"2·20"},
+{t:"p2",k:"mcq",en:"Which AWS option lets you delegate creating and maintaining EC2 instances to AWS, so you pay only for the compute you use?",ar:"أي خيار في AWS يسمح بتفويض إنشاء أجهزة EC2 وصيانتها لـ AWS، بحيث تدفع فقط مقابل الحوسبة المستخدمة؟",
+o:[["AWS Fargate","AWS Fargate"],["Amazon ECR","Amazon ECR"],["Docker Hub","Docker Hub"],["Minikube","Minikube"]],a:0,
+xe:"With Fargate, compute is provisioned on demand; you pay for used resources, not for all provisioned EC2 instances.",xa:"مع Fargate تُوفَّر موارد الحوسبة حسب الطلب، وتدفع مقابل ما تستخدمه فقط وليس كل أجهزة EC2 المحجوزة.",r:"2·22–23"},
+{t:"p2",k:"mcq",en:"When using AWS Fargate, where do you describe how your containers should run (image, CPU, memory, networking, environment variables)?",ar:"عند استخدام AWS Fargate، أين تصف طريقة تشغيل الحاويات (الصورة، المعالج، الذاكرة، الشبكة، متغيرات البيئة)؟",
+o:[["Task definitions","Task definitions"],["Dockerfile only","Dockerfile فقط"],["ConfigMap","ConfigMap"],["kubeconfig","kubeconfig"]],a:0,
+xe:"You create task definitions, then launch Fargate tasks in the ECS cluster.",xa:"تنشئ Task definitions ثم تشغّل مهام Fargate داخل ECS cluster.",r:"2·23"},
+{t:"p2",k:"tf",en:"Because Kubernetes is open source, a cluster running on Amazon EKS can be migrated to another platform.",ar:"لأن Kubernetes مفتوح المصدر، يمكن ترحيل Cluster يعمل على Amazon EKS إلى منصة أخرى.",a:true,
+xe:"Correct. EKS is an alternative to ECS, and Kubernetes portability allows migration.",xa:"صحيح. EKS بديل لـ ECS، و Kubernetes قابل للنقل لمنصات أخرى.",r:"2·28–29"},
+{t:"p2",k:"mcq",en:"Kubernetes was originally developed by Google based on which internal system?",ar:"طوّرت Google نظام Kubernetes في الأصل اعتمادًا على أي نظام داخلي؟",
+o:[["Borg","Borg"],["Mesos","Mesos"],["Swarm","Swarm"],["Nomad","Nomad"]],a:0,
+xe:"Based on Borg; open-sourced in 2014 and donated to the CNCF.",xa:"اعتمادًا على Borg، وأصبح مفتوح المصدر عام 2014 وتم التبرع به لـ CNCF.",r:"2·26"},
+// ---------- p3
+{t:"p3",k:"mcq",en:"Which master-node component is the entry point of the Kubernetes cluster?",ar:"أي مكوّن في الـ Master node هو نقطة الدخول للـ Cluster؟",
+o:[["API Server","API Server"],["etcd","etcd"],["Scheduler","Scheduler"],["Kubelet","Kubelet"]],a:0,
+xe:"The API Server is the central management point for all Kubernetes objects.",xa:"الـ API Server هو نقطة الإدارة المركزية لكل كائنات Kubernetes.",r:"2·34"},
+{t:"p3",k:"mcq",en:"Which component is Kubernetes' distributed key-value store holding all cluster data?",ar:"أي مكوّن هو مخزن المفتاح/القيمة الموزع الذي يحفظ كل بيانات الـ Cluster؟",
+o:[["etcd","etcd"],["Controller Manager","Controller Manager"],["Ingress","Ingress"],["ConfigMap","ConfigMap"]],a:0,
+xe:"etcd is the cluster's backing store and source of truth.",xa:"etcd هو مخزن الـ Cluster ومصدر الحقيقة لحالته.",r:"2·34"},
+{t:"p3",k:"mcq",en:"Which component assigns workloads to nodes based on resource availability and constraints?",ar:"أي مكوّن يوزّع الأحمال على العُقد حسب توفر الموارد والقيود؟",
+o:[["Scheduler","Scheduler"],["API Server","API Server"],["etcd","etcd"],["kube-proxy","kube-proxy"]],a:0,
+xe:"The Scheduler places Pods on nodes.",xa:"الـ Scheduler يحدد العقدة التي يعمل عليها كل Pod.",r:"2·34"},
+{t:"p3",k:"mcq",en:"Which component continuously watches the cluster's desired state and manages resource lifecycles to match it?",ar:"أي مكوّن يراقب باستمرار الحالة المطلوبة للـ Cluster ويدير دورة حياة الموارد لتطابقها؟",
+o:[["Controller Manager","Controller Manager"],["Scheduler","Scheduler"],["Kubelet","Kubelet"],["Service","Service"]],a:0,
+xe:"The Controller Manager reconciles actual state with desired state.",xa:"الـ Controller Manager يطابق الحالة الفعلية مع الحالة المطلوبة.",r:"2·34"},
+{t:"p3",k:"mcq",en:"Which process runs on every worker node?",ar:"أي عملية (Process) تعمل على كل Worker node؟",
+o:[["Kubelet","Kubelet"],["etcd","etcd"],["Controller Manager","Controller Manager"],["API Server","API Server"]],a:0,
+xe:"Worker nodes run the Kubelet process.",xa:"العُقد العاملة تشغّل عملية Kubelet.",r:"2·32"},
+{t:"p3",k:"tf",en:"In production it is common to have at least two master nodes for high availability.",ar:"في بيئة الإنتاج من المعتاد وجود Master nodes اثنين على الأقل لضمان الإتاحة العالية.",a:true,
+xe:"Correct. If one master fails, the other keeps the cluster available.",xa:"صحيح. لو تعطل أحدهما يستمر الآخر في تشغيل الـ Cluster.",r:"2·33"},
+{t:"p3",k:"mcq",en:"What is the smallest deployable unit in Kubernetes?",ar:"ما أصغر وحدة يمكن نشرها في Kubernetes؟",
+o:[["Pod","Pod"],["Container","Container"],["Node","Node"],["Deployment","Deployment"]],a:0,
+xe:"A Pod holds one or more containers sharing network and storage (one main container plus helpers).",xa:"الـ Pod يضم حاوية أو أكثر تتشارك الشبكة والتخزين (حاوية رئيسية وحاويات مساعدة).",r:"2·36"},
+{t:"p3",k:"tf",en:"A Pod keeps the same IP address after it dies and is recreated.",ar:"الـ Pod يحتفظ بنفس عنوان IP بعد ما يموت ويُعاد إنشاؤه.",a:false,
+xe:"False. Pods are ephemeral and the IP may change; that is why a Service (with a static IP) is needed.",xa:"خطأ. الـ Pods مؤقتة وعنوانها قد يتغير، ولذلك نحتاج Service بعنوان ثابت.",r:"2·36–37"},
+{t:"p3",k:"mcq",en:"Which object provides a stable, static IP address for a logical set of Pods?",ar:"أي كائن يوفر عنوان IP ثابتًا لمجموعة منطقية من الـ Pods؟",
+o:[["Service","Service"],["Pod","Pod"],["ConfigMap","ConfigMap"],["DaemonSet","DaemonSet"]],a:0,
+xe:"A Service keeps the same IP regardless of Pod lifecycle changes.",xa:"الـ Service يحتفظ بنفس العنوان بغض النظر عن تغيّر الـ Pods.",r:"2·38"},
+{t:"p3",k:"mcq",en:"Which object exposes HTTP/HTTPS routes from outside the cluster, with SSL termination and path-based routing?",ar:"أي كائن يعرض مسارات HTTP و HTTPS من خارج الـ Cluster مع إنهاء SSL والتوجيه حسب المسار؟",
+o:[["Ingress","Ingress"],["Secret","Secret"],["StatefulSet","StatefulSet"],["Volume","Volume"]],a:0,
+xe:"Ingress routes external traffic (e.g. https://my-app.com) to services.",xa:"الـ Ingress يوجّه الحركة الخارجية (مثل https://my-app.com) للخدمات.",r:"2·40–41"},
+{t:"p3",k:"mcq",en:"Databases are not replicated with a Deployment because of shared-data concurrency. Which object is used instead?",ar:"قواعد البيانات لا تُكرر باستخدام Deployment بسبب التحكم في التزامن على البيانات المشتركة. ما الكائن المستخدم بدلًا منه؟",
+o:[["StatefulSet","StatefulSet"],["DaemonSet","DaemonSet"],["ReplicaSet","ReplicaSet"],["Ingress","Ingress"]],a:0,
+xe:"StatefulSet gives ordered, unique, stable identities and network IDs; DBs are also often hosted outside the cluster.",xa:"الـ StatefulSet يعطي هوية ثابتة ومرتبة ومعرّفات شبكة ثابتة، وكثيرًا ما تُستضاف قواعد البيانات خارج الـ Cluster.",r:"2·52–53"},
+{t:"p3",k:"mcq",en:"Which object ensures that all (or some) nodes run a copy of a Pod, e.g. logging or monitoring agents?",ar:"أي كائن يضمن تشغيل نسخة من Pod على كل العُقد (أو بعضها)، مثل وكلاء السجلات أو المراقبة؟",
+o:[["DaemonSet","DaemonSet"],["Deployment","Deployment"],["StatefulSet","StatefulSet"],["Service","Service"]],a:0,
+xe:"DaemonSet scales automatically as nodes are added or removed.",xa:"الـ DaemonSet يتوسع تلقائيًا مع إضافة العُقد أو حذفها.",r:"2·54"},
+{t:"p3",k:"mcq",en:"By default, Kubernetes Secrets are stored:",ar:"بشكل افتراضي، تُخزَّن الـ Secrets في Kubernetes:",
+o:[["Base64-encoded but unencrypted in etcd","مشفّرة بـ Base64 لكن غير مُعمّاة (Unencrypted) في etcd"],["Encrypted with AES in etcd","معمّاة بـ AES في etcd"],["Only in the container image","داخل صورة الحاوية فقط"],["On the worker node's local disk only","على القرص المحلي للعقدة فقط"]],a:0,
+xe:"Base64 is encoding, not encryption. Enable encryption at rest and RBAC to use Secrets safely.",xa:"Base64 ترميز وليس تعمية. لاستخدام الـ Secrets بأمان: فعّل التعمية أثناء التخزين (Encryption at rest) وقواعد RBAC.",r:"2·44, 2·46"},
+{t:"p3",k:"short",en:"What is the difference between a ConfigMap and a Secret? List the steps to use Secrets safely.",ar:"ما الفرق بين ConfigMap و Secret؟ واذكر خطوات استخدام الـ Secrets بأمان.",
+me:"ConfigMap stores non-sensitive configuration (env variables, command-line args, config files) as key-value pairs, so images need not be rebuilt when config changes. Secret is similar but for sensitive data (passwords, API keys, TLS certificates); values are base64-encoded and can be mounted as files or env variables. Secrets are stored unencrypted in etcd by default, so: 1) enable encryption at rest, 2) configure RBAC to restrict reading Secrets, 3) use RBAC to limit who can create or replace Secrets.",
+ma:"الـ ConfigMap يخزن إعدادات غير حساسة (متغيرات البيئة، معاملات سطر الأوامر، ملفات الإعداد) كأزواج مفتاح/قيمة، حتى لا نحتاج لإعادة بناء الصور عند تغيير الإعدادات. الـ Secret مشابه لكنه للبيانات الحساسة (كلمات المرور، مفاتيح API، شهادات TLS)، وقيمه مرمّزة بـ Base64 ويمكن تركيبها كملفات أو متغيرات بيئة. الـ Secrets تُخزن غير معمّاة في etcd افتراضيًا، لذلك: 1) فعّل Encryption at rest، 2) اضبط RBAC لتقييد قراءة الـ Secrets، 3) استخدم RBAC لتحديد من يستطيع إنشاء الـ Secrets أو استبدالها.",r:"2·42–46"},
+{t:"p3",k:"mcq",en:"Which object manages the lifecycle of Pods and ReplicaSets and provides rolling updates, rollback, scaling and self-healing?",ar:"أي كائن يدير دورة حياة الـ Pods والـ ReplicaSets ويوفر التحديث التدريجي والتراجع والتوسع والإصلاح الذاتي؟",
+o:[["Deployment","Deployment"],["Service","Service"],["Secret","Secret"],["Ingress","Ingress"]],a:0,
+xe:"A Deployment enables declarative updates: you specify the desired state and Kubernetes handles the rest.",xa:"الـ Deployment يتيح التحديث التصريحي: تحدد الحالة المطلوبة و Kubernetes يتولى الباقي.",r:"2·48"},
+// ---------- p4
+{t:"p4",k:"mcq",en:"What is Minikube?",ar:"ما هو Minikube؟",
+o:[["An open-source tool that runs a single-node Kubernetes cluster on your local machine","أداة مفتوحة المصدر لتشغيل Kubernetes cluster بعقدة واحدة على جهازك المحلي"],["A managed Kubernetes service on AWS","خدمة Kubernetes مُدارة على AWS"],["A container image registry","مستودع لصور الحاويات"],["A Linux distribution","توزيعة Linux"]],a:0,
+xe:"In Minikube, master and worker processes run on the same single node.",xa:"في Minikube تعمل عمليات الـ Master والـ Worker على نفس العقدة الواحدة.",r:"2·58"},
+{t:"p4",k:"mcq",en:"Which command starts a Minikube cluster using Docker as the driver?",ar:"أي أمر يشغّل Minikube cluster باستخدام Docker كـ Driver؟",
+o:[["minikube start --driver docker","minikube start --driver docker"],["kubectl start docker","kubectl start docker"],["docker run minikube","docker run minikube"],["minikube init docker","minikube init docker"]],a:0,
+xe:"minikube start --driver docker starts the cluster on the Docker runtime.",xa:"الأمر minikube start --driver docker يشغّل الـ Cluster على Docker.",r:"2·69"},
+{t:"p4",k:"mcq",en:"Which command shows whether the Minikube cluster (host, kubelet, apiserver) is running?",ar:"أي أمر يعرض ما إذا كان Minikube cluster (host و kubelet و apiserver) يعمل؟",
+o:[["minikube status","minikube status"],["kubectl logs","kubectl logs"],["minikube ip","minikube ip"],["docker ps -a","docker ps -a"]],a:0,
+xe:"minikube status shows host: Running, kubelet: Running, apiserver: Running, kubeconfig: Configured.",xa:"الأمر minikube status يعرض: host: Running و kubelet: Running و apiserver: Running و kubeconfig: Configured.",r:"2·75–76"},
+{t:"p4",k:"mcq",en:"Which command lists all pods across all namespaces?",ar:"أي أمر يعرض كل الـ Pods في كل الـ Namespaces؟",
+o:[["kubectl get po -A","kubectl get po -A"],["kubectl get node","kubectl get node"],["kubectl describe pod","kubectl describe pod"],["minikube dashboard","minikube dashboard"]],a:0,
+xe:"-A means all namespaces (e.g. you see kube-system pods: etcd, kube-apiserver, kube-scheduler…).",xa:"-A تعني كل الـ Namespaces (فتظهر Pods الخاصة بـ kube-system مثل etcd و kube-apiserver و kube-scheduler).",r:"2·79–81"},
+{t:"p4",k:"mcq",en:"Which command opens the Kubernetes dashboard in a web browser?",ar:"أي أمر يفتح لوحة تحكم Kubernetes في المتصفح؟",
+o:[["minikube dashboard","minikube dashboard"],["kubectl proxy --ui","kubectl proxy --ui"],["minikube open","minikube open"],["kubectl dashboard","kubectl dashboard"]],a:0,
+xe:"minikube dashboard enables the dashboard, launches a proxy and opens it in the browser.",xa:"الأمر minikube dashboard يفعّل اللوحة ويشغّل Proxy ويفتحها في المتصفح.",r:"2·82–84"},
+{t:"p4",k:"mcq",en:"Which command shows a node's internal IP, OS image, kernel version and container runtime?",ar:"أي أمر يعرض عنوان IP الداخلي للعقدة ونظام التشغيل وإصدار النواة وبيئة تشغيل الحاويات؟",
+o:[["kubectl get node -o wide","kubectl get node -o wide"],["kubectl get node","kubectl get node"],["minikube status","minikube status"],["kubectl get svc","kubectl get svc"]],a:0,
+xe:"-o wide adds columns such as INTERNAL-IP, OS-IMAGE, KERNEL-VERSION and CONTAINER-RUNTIME.",xa:"الخيار -o wide يضيف أعمدة مثل INTERNAL-IP و OS-IMAGE و KERNEL-VERSION و CONTAINER-RUNTIME.",r:"3·73"},
+{t:"p4",k:"mcq",en:"Using Minikube with the Docker driver on Windows, which command gives a URL to reach the NodePort service webapp-service?",ar:"عند استخدام Minikube مع Docker على Windows، أي أمر يعطي رابطًا للوصول إلى خدمة webapp-service من نوع NodePort؟",
+o:[["minikube service webapp-service --url","minikube service webapp-service --url"],["kubectl get svc webapp-service","kubectl get svc webapp-service"],["minikube ip","minikube ip"],["kubectl expose webapp-service","kubectl expose webapp-service"]],a:0,
+xe:"It returns e.g. http://127.0.0.1:53639; the terminal must stay open while you use it.",xa:"يعطي رابطًا مثل http://127.0.0.1:53639، ويجب أن تظل نافذة الأوامر مفتوحة أثناء الاستخدام.",r:"3·74"},
+{t:"p4",k:"mcq",en:"Which command shows detailed information about a pod, including which Secret or ConfigMap keys its environment variables come from?",ar:"أي أمر يعرض معلومات تفصيلية عن Pod، بما فيها مصدر متغيرات البيئة من Secret أو ConfigMap؟",
+o:[["kubectl describe pod <pod-name>","kubectl describe pod <pod-name>"],["kubectl get pod","kubectl get pod"],["minikube logs","minikube logs"],["kubectl apply -f","kubectl apply -f"]],a:0,
+xe:"describe shows node, IP, image, state, environment (e.g. USER_NAME set from key mongo-user in secret mongo-secret), mounts and conditions.",xa:"الأمر describe يعرض العقدة والعنوان والصورة والحالة ومتغيرات البيئة (مثل USER_NAME من المفتاح mongo-user في mongo-secret) والتركيبات والحالات.",r:"3·82–83"},
+{t:"p4",k:"mcq",en:"Which command creates or updates resources defined in a YAML file?",ar:"أي أمر ينشئ أو يحدّث الموارد المعرّفة في ملف YAML؟",
+o:[["kubectl apply -f <file>.yaml","kubectl apply -f <file>.yaml"],["kubectl get -f <file>.yaml","kubectl get -f <file>.yaml"],["minikube start -f <file>.yaml","minikube start -f <file>.yaml"],["docker build -f <file>.yaml","docker build -f <file>.yaml"]],a:0,
+xe:"e.g. kubectl apply -f mongo-config.yaml → configmap/mongo-config created.",xa:"مثال: kubectl apply -f mongo-config.yaml ← configmap/mongo-config created.",r:"3·68"},
+{t:"p4",k:"mcq",en:"Which kubectl command sets a new size for a deployment, replica set or replication controller?",ar:"أي أمر kubectl يحدد حجمًا جديدًا لـ Deployment أو ReplicaSet أو Replication controller؟",
+o:[["scale","scale"],["autoscale","autoscale"],["rollout","rollout"],["expose","expose"]],a:0,
+xe:"scale sets a fixed size; autoscale configures automatic scaling; rollout manages rollouts.",xa:"scale يحدد عددًا ثابتًا، و autoscale يضبط التوسع التلقائي، و rollout يدير عمليات الطرح.",r:"3·78"},
+{t:"p4",k:"mcq",en:"Which kubectl command prints the logs of a container in a pod?",ar:"أي أمر kubectl يطبع سجلات (Logs) حاوية داخل Pod؟",
+o:[["logs","logs"],["describe","describe"],["attach","attach"],["top","top"]],a:0,
+xe:"kubectl logs prints container logs; describe shows details; top shows CPU/memory usage.",xa:"kubectl logs يطبع السجلات، و describe يعرض التفاصيل، و top يعرض استهلاك المعالج والذاكرة.",r:"3·78"},
+{t:"p4",k:"tf",en:"With the Docker driver on Windows, the terminal running «minikube service … --url» must stay open for the URL to work.",ar:"مع Docker driver على Windows، يجب أن تظل نافذة الأوامر التي شغّلت «minikube service … --url» مفتوحة حتى يعمل الرابط.",a:true,
+xe:"Correct; Minikube prints this warning.",xa:"صحيح، و Minikube يطبع هذا التحذير.",r:"3·74"},
+// ---------- p5
+{t:"p5",k:"mcq",en:"What value of apiVersion is used in this Secret manifest?",ar:"ما قيمة apiVersion المستخدمة في ملف الـ Secret هذا؟",c:"apiVersion: ???\nkind: Secret\nmetadata:\n  name: my-opaque-secret\ntype: Opaque\ndata:\n  username: YWRtaW4=\n  password: cGFzc3dvcmQ=",
+o:[["v1","v1"],["apps/v1","apps/v1"],["batch/v1","batch/v1"],["secrets/v1","secrets/v1"]],a:0,
+xe:"Secret, ConfigMap and Service use v1; Deployment uses apps/v1.",xa:"Secret و ConfigMap و Service تستخدم v1، أما Deployment فيستخدم apps/v1.",r:"3·4"},
+{t:"p5",k:"mcq",en:"Which Secret type is used for arbitrary user-defined data?",ar:"أي نوع Secret يُستخدم للبيانات العامة التي يحددها المستخدم؟",
+o:[["Opaque","Opaque"],["kubernetes.io/tls","kubernetes.io/tls"],["kubernetes.io/basic-auth","kubernetes.io/basic-auth"],["bootstrap.kubernetes.io/token","bootstrap.kubernetes.io/token"]],a:0,
+xe:"Opaque stores any kind of data without specific formatting requirements.",xa:"Opaque يخزن أي نوع من البيانات بدون شروط تنسيق.",r:"3·13"},
+{t:"p5",k:"mcq",en:"Which Secret type stores Docker registry credentials from ~/.docker/config.json in JSON format?",ar:"أي نوع Secret يخزّن بيانات دخول مستودع Docker من الملف ~/.docker/config.json بصيغة JSON؟",
+o:[["kubernetes.io/dockerconfigjson","kubernetes.io/dockerconfigjson"],["kubernetes.io/dockercfg","kubernetes.io/dockercfg"],["kubernetes.io/ssh-auth","kubernetes.io/ssh-auth"],["Opaque","Opaque"]],a:0,
+xe:"dockercfg = ~/.dockercfg; dockerconfigjson = ~/.docker/config.json.",xa:"dockercfg للملف ~/.dockercfg، و dockerconfigjson للملف ~/.docker/config.json.",r:"3·13"},
+{t:"p5",k:"mcq",en:"Which Secret type stores certificates and private keys for a TLS client or server?",ar:"أي نوع Secret يخزّن الشهادات والمفاتيح الخاصة لعميل أو خادم TLS؟",
+o:[["kubernetes.io/tls","kubernetes.io/tls"],["kubernetes.io/service-account-token","kubernetes.io/service-account-token"],["kubernetes.io/basic-auth","kubernetes.io/basic-auth"],["Opaque","Opaque"]],a:0,
+xe:"kubernetes.io/tls holds certificates, private keys and CA certificates.",xa:"kubernetes.io/tls يحفظ الشهادات والمفاتيح الخاصة وشهادات الـ CA.",r:"3·14"},
+{t:"p5",k:"mcq",en:"In the data section of a Secret, values must be:",ar:"في قسم data داخل الـ Secret، يجب أن تكون القيم:",
+o:[["Base64-encoded","مرمّزة بـ Base64"],["Plain text only","نصًا عاديًا فقط"],["SHA-256 hashes","قيم SHA-256"],["Encrypted with the cluster's private key","معمّاة بالمفتاح الخاص للـ Cluster"]],a:0,
+xe:"e.g. username: YWRtaW4= is «admin» in Base64.",xa:"مثلًا username: YWRtaW4= هي كلمة «admin» بترميز Base64.",r:"3·9"},
+{t:"p5",k:"mcq",en:"In «certutil -f -encode user.txt user.b64», what does the -f flag do?",ar:"في الأمر «certutil -f -encode user.txt user.b64»، ما وظيفة الخيار -f؟",
+o:[["Forces overwriting the output file if it already exists","يفرض الكتابة فوق ملف الإخراج لو كان موجودًا"],["Formats the output as JSON","ينسّق الإخراج بصيغة JSON"],["Encrypts the file","يُعمّي الملف"],["Deletes the input file","يحذف ملف الإدخال"]],a:0,
+xe:"The command Base64-encodes user.txt into user.b64; -f overwrites user.b64 if present.",xa:"الأمر يرمّز user.txt بـ Base64 في الملف user.b64، و -f يكتب فوقه لو موجود.",r:"3·10–11"},
+{t:"p5",k:"mcq",en:"Which apiVersion is used for a Deployment?",ar:"ما قيمة apiVersion المستخدمة لـ Deployment؟",
+o:[["apps/v1","apps/v1"],["v1","v1"],["extensions/v1","extensions/v1"],["deploy/v1","deploy/v1"]],a:0,
+xe:"Deployment: apiVersion apps/v1.",xa:"الـ Deployment يستخدم apiVersion: apps/v1.",r:"3·16"},
+{t:"p5",k:"mcq",en:"In this Deployment, which field tells Kubernetes how many Pods to keep running?",ar:"في هذا الـ Deployment، أي حقل يحدد لـ Kubernetes عدد الـ Pods التي يجب أن تعمل باستمرار؟",c:"apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: nginx-deployment\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: nginx\n  template:\n    metadata:\n      labels:\n        app: nginx\n    spec:\n      containers:\n      - name: nginx\n        image: nginx:1.14.2\n        ports:\n        - containerPort: 80",
+o:[["replicas","replicas"],["selector","selector"],["containerPort","containerPort"],["template","template"]],a:0,
+xe:"replicas: 3 → the Deployment keeps 3 Pods with label app: nginx running, scaling up or down as needed.",xa:"replicas: 3 تعني أن الـ Deployment يحافظ على 3 Pods بالعلامة app: nginx ويزيد أو ينقص حسب الحاجة.",r:"3·18"},
+{t:"p5",k:"mcq",en:"Why does a Deployment (or Service) select Pods by labels instead of Pod names?",ar:"لماذا يختار الـ Deployment (أو الـ Service) الـ Pods عن طريق العلامات (Labels) وليس أسماء الـ Pods؟",
+o:[["Each Pod has a unique name, but all Pods created by the Deployment share the same labels","لأن لكل Pod اسمًا فريدًا، بينما كل الـ Pods التي أنشأها الـ Deployment تتشارك نفس العلامات"],["Pod names are encrypted","لأن أسماء الـ Pods معمّاة"],["Labels are faster to type","لأن العلامات أسهل في الكتابة"],["Pods have no names","لأن الـ Pods ليس لها أسماء"]],a:0,
+xe:"The selector matchLabels (app: nginx) picks every Pod with that label.",xa:"الـ selector بـ matchLabels (app: nginx) يختار كل Pod يحمل هذه العلامة.",r:"3·20–21, 3·27"},
+{t:"p5",k:"mcq",en:"In this Service, what happens to traffic arriving on port 80?",ar:"في هذه الـ Service، ماذا يحدث للحركة القادمة على المنفذ 80؟",c:"apiVersion: v1\nkind: Service\nmetadata:\n  name: my-service\nspec:\n  selector:\n    app: nginx\n  ports:\n  - protocol: TCP\n    port: 80\n    targetPort: 9376",
+o:[["It is forwarded to port 9376 on the Pods labelled app: nginx","تُحوَّل إلى المنفذ 9376 على الـ Pods التي تحمل app: nginx"],["It is forwarded to port 80 on every node","تُحوَّل إلى المنفذ 80 على كل العُقد"],["It is blocked because the ports differ","تُحجب لأن المنفذين مختلفين"],["It is sent to port 9376 on the Service itself","تُرسل إلى المنفذ 9376 على الـ Service نفسها"]],a:0,
+xe:"port = where the Service listens inside the cluster; targetPort = the Pod's port.",xa:"port هو المنفذ الذي تستمع عليه الـ Service داخل الـ Cluster، و targetPort هو منفذ الـ Pod.",r:"3·25–26"},
+{t:"p5",k:"mcq",en:"In a ConfigMap, a file-like key holds multi-line content. Which YAML syntax preserves the line breaks?",ar:"في الـ ConfigMap، المفتاح الشبيه بالملف (File-like key) يحتوي على محتوى متعدد الأسطر. أي صيغة YAML تحافظ على فواصل الأسطر؟",c:"data:\n  player_initial_lives: \"3\"\n  game.properties: |\n    enemy.types=aliens,monsters\n    player.maximum-lives=5",
+o:[["| (or >)","| (أو >)"],["#","#"],["---","---"],["&","&"]],a:0,
+xe:"Property-like keys map to a simple string; file-like keys use | or > for multi-line content.",xa:"المفاتيح الشبيهة بالخصائص قيمتها نص بسيط، والمفاتيح الشبيهة بالملفات تستخدم | أو > للمحتوى متعدد الأسطر.",r:"2·99–100"},
+{t:"p5",k:"tf",en:"A ConfigMap is the right place to store passwords and API keys.",ar:"الـ ConfigMap هو المكان المناسب لتخزين كلمات المرور ومفاتيح API.",a:false,
+xe:"False. ConfigMap is for non-sensitive data; use a Secret for passwords, API keys and TLS certificates.",xa:"خطأ. الـ ConfigMap للبيانات غير الحساسة، أما كلمات المرور والمفاتيح والشهادات فمكانها Secret.",r:"2·42, 2·44"},
+{t:"p5",k:"mcq",en:"When you create a Service of type LoadBalancer, Kubernetes:",ar:"عند إنشاء Service من نوع LoadBalancer، يقوم Kubernetes بـ:",
+o:[["Automatically provisions a load balancer that distributes incoming traffic across the Service's Pods","توفير موازن أحمال تلقائيًا يوزع الحركة الواردة على Pods الخدمة"],["Deletes all ClusterIP services","حذف كل خدمات ClusterIP"],["Creates a new node","إنشاء عقدة جديدة"],["Encrypts the Pods' traffic with TLS automatically","تعمية حركة الـ Pods بـ TLS تلقائيًا"]],a:0,
+xe:"It provides external access to applications running in the cluster.",xa:"يوفر وصولًا خارجيًا للتطبيقات التي تعمل داخل الـ Cluster.",r:"2·49"},
+{t:"p5",k:"short",en:"Explain the role of the top-level fields in a Kubernetes YAML manifest: apiVersion, kind, metadata, and spec (or data for Secret/ConfigMap).",ar:"اشرح دور الحقول الرئيسية في ملف YAML الخاص بـ Kubernetes: apiVersion و kind و metadata و spec (أو data في Secret و ConfigMap).",
+me:"apiVersion: the Kubernetes API version used (v1 for Secret/ConfigMap/Service, apps/v1 for Deployment). kind: the type of object described (Secret, ConfigMap, Deployment, Service…). metadata: data about the object such as its name, namespace, labels and annotations. spec: the desired state (e.g. replicas, selector, template, ports). data: the actual key-value contents in a Secret (base64-encoded) or ConfigMap. A Secret also has type (e.g. Opaque).",
+ma:"apiVersion: إصدار واجهة Kubernetes المستخدم (v1 لـ Secret و ConfigMap و Service، و apps/v1 لـ Deployment). kind: نوع الكائن الموصوف (Secret أو ConfigMap أو Deployment أو Service…). metadata: بيانات عن الكائن مثل الاسم والـ Namespace والعلامات والتعليقات. spec: الحالة المطلوبة (مثل replicas و selector و template و ports). data: المحتوى الفعلي كأزواج مفتاح/قيمة في الـ Secret (مرمّز Base64) أو الـ ConfigMap. وفي الـ Secret يوجد أيضًا الحقل type (مثل Opaque).",r:"3·4–9, 2·93–98"},
+// ---------- p6
+{t:"p6",k:"mcq",en:"In the WebApp + MongoDB example, which object holds the MongoDB username and password?",ar:"في مثال WebApp مع MongoDB، أي كائن يحفظ اسم المستخدم وكلمة المرور الخاصة بـ MongoDB؟",
+o:[["Secret (mongo-secret)","Secret (mongo-secret)"],["ConfigMap (mongo-config)","ConfigMap (mongo-config)"],["Service (mongo-service)","Service (mongo-service)"],["Deployment (webapp-deployment)","Deployment (webapp-deployment)"]],a:0,
+xe:"mongo-secret holds keys mongo-user and mongo-password (Base64-encoded).",xa:"الـ mongo-secret يحفظ المفتاحين mongo-user و mongo-password بترميز Base64.",r:"3·43, 3·57"},
+{t:"p6",k:"mcq",en:"Where does the web app get the database URL from?",ar:"من أين يحصل تطبيق الويب على رابط قاعدة البيانات؟",
+o:[["ConfigMap mongo-config, key mongo-url","من ConfigMap باسم mongo-config والمفتاح mongo-url"],["Secret mongo-secret, key mongo-url","من Secret باسم mongo-secret والمفتاح mongo-url"],["It is hard-coded in the image","مكتوب داخل الصورة مباشرة"],["From the Ingress","من الـ Ingress"]],a:0,
+xe:"DB_URL uses configMapKeyRef: name mongo-config, key mongo-url.",xa:"المتغير DB_URL يستخدم configMapKeyRef بالاسم mongo-config والمفتاح mongo-url.",r:"3·64"},
+{t:"p6",k:"mcq",en:"In what order were the files applied in the example?",ar:"بأي ترتيب تم تطبيق الملفات في المثال؟",
+o:[["mongo-config → mongo-secret → mongo-deployment → webapp-deployment","mongo-config ← mongo-secret ← mongo-deployment ← webapp-deployment"],["webapp-deployment → mongo-deployment → mongo-secret → mongo-config","webapp-deployment ← mongo-deployment ← mongo-secret ← mongo-config"],["mongo-deployment → webapp-deployment → mongo-config → mongo-secret","mongo-deployment ← webapp-deployment ← mongo-config ← mongo-secret"],["Order does not matter; all in one command","الترتيب غير مهم؛ كلها بأمر واحد"]],a:0,
+xe:"ConfigMap and Secret first, because the Deployments reference them; then MongoDB, then the web app.",xa:"الـ ConfigMap والـ Secret أولًا لأن الـ Deployments تعتمد عليهم، ثم MongoDB، ثم تطبيق الويب.",r:"3·68"},
+{t:"p6",k:"mcq",en:"In «kubectl get svc», what type is webapp-service?",ar:"في نتيجة «kubectl get svc»، ما نوع webapp-service؟",c:"NAME             TYPE        CLUSTER-IP       PORT(S)\nkubernetes       ClusterIP   10.96.0.1        443/TCP\nmongo-service    ClusterIP   10.110.133.221   27017/TCP\nwebapp-service   NodePort    10.106.12.207    3000:30200/TCP",
+o:[["NodePort, exposed on node port 30200 → container port 3000","NodePort، معروضة على منفذ العقدة 30200 ← منفذ الحاوية 3000"],["ClusterIP, internal only","ClusterIP، داخلية فقط"],["LoadBalancer","LoadBalancer"],["Headless","Headless"]],a:0,
+xe:"MongoDB uses an internal ClusterIP service; the web app uses an external NodePort service.",xa:"MongoDB يستخدم Service داخلية من نوع ClusterIP، وتطبيق الويب يستخدم Service خارجية من نوع NodePort.",r:"3·69–70"},
+{t:"p6",k:"mcq",en:"Which YAML construct injects a Secret value into a container environment variable?",ar:"أي صيغة YAML تُدخل قيمة من Secret في متغير بيئة داخل الحاوية؟",c:"env:\n- name: USER_NAME\n  valueFrom:\n    ???:\n      name: mongo-secret\n      key: mongo-user",
+o:[["secretKeyRef","secretKeyRef"],["configMapKeyRef","configMapKeyRef"],["persistentVolumeClaim","persistentVolumeClaim"],["matchLabels","matchLabels"]],a:0,
+xe:"valueFrom.secretKeyRef for Secrets; valueFrom.configMapKeyRef for ConfigMaps.",xa:"valueFrom.secretKeyRef للـ Secrets، و valueFrom.configMapKeyRef للـ ConfigMaps.",r:"3·64"},
+{t:"p6",k:"mcq",en:"Which command builds the web app image and tags it for Docker Hub?",ar:"أي أمر يبني صورة تطبيق الويب ويضع لها Tag لـ Docker Hub؟",
+o:[["docker build -t issrcourses/my-app:1.0 .","docker build -t issrcourses/my-app:1.0 ."],["docker push issrcourses/my-app:1.0","docker push issrcourses/my-app:1.0"],["kubectl apply -f Dockerfile","kubectl apply -f Dockerfile"],["docker images issrcourses/my-app","docker images issrcourses/my-app"]],a:0,
+xe:"docker build -t <repo>:<tag> . builds from the Dockerfile in the current folder; docker push uploads it.",xa:"الأمر docker build -t <repo>:<tag> . يبني من الـ Dockerfile في المجلد الحالي، و docker push يرفعها.",r:"3·37"},
+{t:"p6",k:"mcq",en:"Which command uploads the built image to Docker Hub?",ar:"أي أمر يرفع الصورة المبنية إلى Docker Hub؟",
+o:[["docker push issrcourses/my-app:1.0","docker push issrcourses/my-app:1.0"],["docker pull issrcourses/my-app:1.0","docker pull issrcourses/my-app:1.0"],["kubectl push my-app","kubectl push my-app"],["minikube image push","minikube image push"]],a:0,
+xe:"docker push sends the layers to the repository (existing layers are skipped).",xa:"الأمر docker push يرسل الطبقات للمستودع (والطبقات الموجودة لا تُرفع مرة أخرى).",r:"3·40"},
+{t:"p6",k:"mcq",en:"On which port does the MongoDB container listen in the example?",ar:"على أي منفذ تستمع حاوية MongoDB في المثال؟",
+o:[["27017","27017"],["3000","3000"],["30200","30200"],["8081","8081"]],a:0,
+xe:"mongo:5.0 uses containerPort 27017; mongo-service maps port 27017 → targetPort 27017.",xa:"الصورة mongo:5.0 تستخدم المنفذ 27017، و mongo-service يربط المنفذ 27017 بالمنفذ 27017.",r:"3·57, 3·59"},
+{t:"p6",k:"tf",en:"Running «kubectl delete -f» on each YAML file removes the Deployments, Services, ConfigMap and Secret created from them.",ar:"تشغيل «kubectl delete -f» على كل ملف YAML يحذف الـ Deployments والـ Services والـ ConfigMap والـ Secret التي أُنشئت منها.",a:true,
+xe:"Correct; afterwards «kubectl get all» shows only the default kubernetes service.",xa:"صحيح، وبعدها «kubectl get all» لا يعرض إلا خدمة kubernetes الافتراضية.",r:"3·88"},
+{t:"p6",k:"short",en:"Describe the components of the WebApp + MongoDB example and how the web app connects to MongoDB.",ar:"صف مكونات مثال WebApp مع MongoDB، وكيف يتصل تطبيق الويب بـ MongoDB.",
+me:"Four YAML files: mongo-config (ConfigMap with mongo-url = the internal mongo-service address), mongo-secret (Secret with Base64 mongo-user and mongo-password), mongo-deployment (MongoDB Deployment using mongo:5.0 on port 27017, getting MONGO_INITDB_ROOT_USERNAME/PASSWORD from the Secret, plus internal ClusterIP mongo-service), and webapp-deployment (the web app image issrcourses/my-app:1.0 on port 3000, plus an external NodePort webapp-service). The web app reads USER_NAME and USER_PWD from the Secret and DB_URL from the ConfigMap, then connects to MongoDB through mongo-service. Users reach the web app through the NodePort (e.g. via minikube service webapp-service --url).",
+ma:"أربعة ملفات YAML: الأول mongo-config وهو ConfigMap فيه mongo-url بعنوان mongo-service الداخلي. الثاني mongo-secret وهو Secret فيه mongo-user و mongo-password بترميز Base64. الثالث mongo-deployment وهو Deployment لـ MongoDB بالصورة mongo:5.0 على المنفذ 27017، ويأخذ MONGO_INITDB_ROOT_USERNAME و PASSWORD من الـ Secret، ومعه خدمة داخلية mongo-service من نوع ClusterIP. الرابع webapp-deployment وهو تطبيق الويب بالصورة issrcourses/my-app:1.0 على المنفذ 3000، ومعه خدمة خارجية webapp-service من نوع NodePort. تطبيق الويب يقرأ USER_NAME و USER_PWD من الـ Secret و DB_URL من الـ ConfigMap، ثم يتصل بـ MongoDB عبر mongo-service. والمستخدم يصل للتطبيق عبر الـ NodePort (مثلًا بالأمر minikube service webapp-service --url).",r:"3·43, 3·57–64"},
+// ---------- p7
+{t:"p7",k:"mcq",en:"What is a PersistentVolume (PV)?",ar:"ما هو الـ PersistentVolume (PV)؟",
+o:[["A piece of storage in the cluster that exists independently of Pods","جزء من التخزين في الـ Cluster موجود بشكل مستقل عن الـ Pods"],["A temporary folder inside the container filesystem","مجلد مؤقت داخل نظام ملفات الحاوية"],["A request for storage made by a Pod","طلب تخزين يقدمه Pod"],["A type of Service","نوع من الـ Services"]],a:0,
+xe:"Data in a container's filesystem disappears when the Pod is deleted or restarted; a PV persists.",xa:"البيانات داخل نظام ملفات الحاوية تختفي عند حذف الـ Pod أو إعادة تشغيله، أما الـ PV فيبقى.",r:"4·2"},
+{t:"p7",k:"mcq",en:"What is a PersistentVolumeClaim (PVC)?",ar:"ما هو الـ PersistentVolumeClaim (PVC)؟",
+o:[["A request for storage by a Pod","طلب تخزين يقدمه Pod"],["The actual storage resource","مورد التخزين الفعلي"],["A StorageClass name","اسم StorageClass"],["A backup of a PV","نسخة احتياطية من PV"]],a:0,
+xe:"PV = actual storage; PVC = request; the Pod mounts the PVC like a normal directory.",xa:"الـ PV هو التخزين الفعلي، والـ PVC هو الطلب، والـ Pod يركّب الـ PVC كمجلد عادي.",r:"4·4"},
+{t:"p7",k:"mcq",en:"What does the access mode ReadWriteOnce (RWO) mean?",ar:"ماذا يعني نمط الوصول ReadWriteOnce (RWO)؟",
+o:[["One node can mount it read-write","عقدة واحدة تركّبه للقراءة والكتابة"],["Many nodes read-only","عدة عُقد للقراءة فقط"],["Many nodes read-write","عدة عُقد للقراءة والكتابة"],["It can be written only once","يمكن الكتابة عليه مرة واحدة فقط"]],a:0,
+xe:"RWO: one node read/write. ROX: many nodes read-only. RWX: many nodes read/write.",xa:"RWO: عقدة واحدة قراءة وكتابة. ROX: عدة عُقد قراءة فقط. RWX: عدة عُقد قراءة وكتابة.",r:"4·5"},
+{t:"p7",k:"mcq",en:"Which access mode lets many nodes read and write simultaneously?",ar:"أي نمط وصول يسمح لعدة عُقد بالقراءة والكتابة في نفس الوقت؟",
+o:[["ReadWriteMany (RWX)","ReadWriteMany (RWX)"],["ReadOnlyMany (ROX)","ReadOnlyMany (ROX)"],["ReadWriteOnce (RWO)","ReadWriteOnce (RWO)"],["Filesystem","Filesystem"]],a:0,
+xe:"RWX is usually used as one PVC mounted by many Pods.",xa:"RWX يُستخدم عادةً كـ PVC واحد تركّبه عدة Pods.",r:"4·5–6"},
+{t:"p7",k:"tf",en:"If a PV supports ReadWriteMany, it can be bound to several PVCs at the same time.",ar:"إذا كان الـ PV يدعم ReadWriteMany، يمكن ربطه بعدة PVCs في نفس الوقت.",a:false,
+xe:"False. A PV has a one-to-one binding with a PVC, even with multiple access modes; many Pods share it through one PVC.",xa:"خطأ. الـ PV مرتبط بـ PVC واحد فقط، حتى لو دعم عدة أنماط وصول، وعدة Pods تتشاركه عبر PVC واحد.",r:"4·6, 4·16"},
+{t:"p7",k:"mcq",en:"With persistentVolumeReclaimPolicy: Retain, what happens when the PVC is deleted?",ar:"مع persistentVolumeReclaimPolicy: Retain، ماذا يحدث عند حذف الـ PVC؟",
+o:[["The underlying storage and its data are kept","يبقى التخزين الأساسي وبياناته"],["The storage is deleted automatically","يُحذف التخزين تلقائيًا"],["The Pod is deleted","يُحذف الـ Pod"],["The PV is resized","يتغير حجم الـ PV"]],a:0,
+xe:"Retain keeps data; Delete removes the underlying storage resource.",xa:"Retain يحتفظ بالبيانات، و Delete يحذف مورد التخزين.",r:"4·7"},
+{t:"p7",k:"mcq",en:"If volumeMode is not specified, Kubernetes uses:",ar:"إذا لم يُحدَّد volumeMode، يستخدم Kubernetes:",
+o:[["Filesystem","Filesystem"],["Block","Block"],["Raw","Raw"],["Shared","Shared"]],a:0,
+xe:"Filesystem (formatted, mounted as a directory) is the default; Block exposes a raw device the app must format.",xa:"Filesystem (مُهيأ ويُركّب كمجلد) هو الافتراضي، و Block يعرض جهازًا خامًا يهيئه التطبيق بنفسه.",r:"4·8"},
+{t:"p7",k:"mcq",en:"What does storageClassName: \"\" (empty string) mean on a PV?",ar:"ماذا تعني storageClassName: \"\" (نص فارغ) في الـ PV؟",
+o:[["Do not use any StorageClass; it binds only to PVCs that also request \"\" (static provisioning)","لا يستخدم أي StorageClass، ويرتبط فقط بـ PVCs تطلب \"\" أيضًا (توفير ثابت)"],["Use the default StorageClass","استخدم الـ StorageClass الافتراضية"],["Use the fastest SSD storage","استخدم أسرع تخزين SSD"],["The PV is invalid","الـ PV غير صالح"]],a:0,
+xe:"An omitted field may use the default StorageClass; an explicit \"\" means no StorageClass.",xa:"إذا لم يُكتب الحقل قد تُستخدم الـ StorageClass الافتراضية، أما \"\" الصريحة فتعني بدون StorageClass.",r:"4·10"},
+{t:"p7",k:"mcq",en:"A PVC requests 5Gi, ReadWriteOnce, storageClassName: fast. Which PV can it bind to?",ar:"PVC يطلب 5Gi بنمط ReadWriteOnce و storageClassName: fast. بأي PV يمكن أن يرتبط؟",
+o:[["10Gi, ReadWriteOnce, fast","10Gi، ReadWriteOnce، fast"],["3Gi, ReadWriteOnce, fast","3Gi، ReadWriteOnce، fast"],["10Gi, ReadOnlyMany, fast","10Gi، ReadOnlyMany، fast"],["10Gi, ReadWriteOnce, slow","10Gi، ReadWriteOnce، slow"]],a:0,
+xe:"PV capacity must be ≥ requested size, access modes must match, and storage class must be identical.",xa:"سعة الـ PV يجب أن تكون ≥ المطلوب، وأنماط الوصول متطابقة، والـ StorageClass متطابقة.",r:"4·13"},
+{t:"p7",k:"mcq",en:"If no PV matches and there is no default StorageClass, the PVC may stay in which state?",ar:"إذا لم يوجد PV مطابق ولا توجد StorageClass افتراضية، في أي حالة قد يبقى الـ PVC؟",
+o:[["Pending","Pending"],["Bound","Bound"],["Running","Running"],["CrashLoopBackOff","CrashLoopBackOff"]],a:0,
+xe:"Kubernetes does not know how to provision storage, so the PVC stays Pending.",xa:"لأن Kubernetes لا يعرف كيف يوفر التخزين، فيبقى الـ PVC في حالة Pending.",r:"4·13"},
+{t:"p7",k:"mcq",en:"How does a Pod (in a Deployment) use a PVC named my-pvc?",ar:"كيف يستخدم Pod (داخل Deployment) الـ PVC المسمى my-pvc؟",c:"volumes:\n- name: my-storage\n  ???:\n    claimName: my-pvc\n...\nvolumeMounts:\n- mountPath: \"/usr/share/nginx/html\"\n  name: my-storage",
+o:[["persistentVolumeClaim","persistentVolumeClaim"],["secretKeyRef","secretKeyRef"],["hostPath","hostPath"],["configMap","configMap"]],a:0,
+xe:"volumes → persistentVolumeClaim.claimName, then volumeMounts mounts that volume at a path in the container.",xa:"في volumes نكتب persistentVolumeClaim مع claimName، ثم في volumeMounts نركّب الـ Volume على مسار داخل الحاوية.",r:"4·17"},
+{t:"p7",k:"short",en:"List the matching rules Kubernetes uses to bind a PVC to a PV.",ar:"اذكر قواعد المطابقة التي يستخدمها Kubernetes لربط PVC بـ PV.",
+me:"1) Storage size: PV capacity ≥ PVC requested size. 2) Access modes: the PV must support all access modes requested by the PVC. 3) Storage class: must be identical, or both empty (depending on default/dynamic provisioning rules). 4) Volume mode (if specified): Filesystem vs Block must match. 5) Selector (optional): the PVC can filter PVs by labels with matchLabels. Also, one PV binds to only one PVC at a time.",
+ma:"1) الحجم: سعة الـ PV أكبر من أو تساوي الحجم المطلوب في الـ PVC. 2) أنماط الوصول: الـ PV يجب أن يدعم كل الأنماط المطلوبة في الـ PVC. 3) الـ StorageClass: يجب أن تكون متطابقة، أو فارغة في الاثنين (حسب قواعد الافتراضي والتوفير الديناميكي). 4) volumeMode (إن وُجد): Filesystem أو Block يجب أن يتطابق. 5) الـ Selector (اختياري): الـ PVC يمكنه تصفية الـ PVs بالعلامات عبر matchLabels. وكل PV يرتبط بـ PVC واحد فقط في نفس الوقت.",r:"4·13–14, 4·16"},
+// ---------- p8
+{t:"p8",k:"mcq",en:"In a container's resources section, «requests» define:",ar:"في قسم resources الخاص بالحاوية، تحدد «requests»:",
+o:[["The minimum guaranteed resources","الحد الأدنى المضمون من الموارد"],["The maximum allowed resources","الحد الأقصى المسموح به"],["The number of replicas","عدد النسخ"],["Disk size","حجم القرص"]],a:0,
+xe:"requests = minimum guaranteed; limits = maximum allowed.",xa:"requests هي الحد الأدنى المضمون، و limits هي الحد الأقصى المسموح.",r:"4·20"},
+{t:"p8",k:"mcq",en:"cpu: \"100m\" means:",ar:"cpu: \"100m\" تعني:",
+o:[["0.1 CPU core (10% of one core)","0.1 من نواة معالج (10% من نواة واحدة)"],["100 CPU cores","100 نواة"],["100 MB of memory","100 ميجابايت ذاكرة"],["1 full core","نواة كاملة"]],a:0,
+xe:"m = millicores; 1000m = 1 core.",xa:"m تعني مللي-نواة، و 1000m تساوي نواة كاملة.",r:"4·21"},
+{t:"p8",k:"mcq",en:"memory: \"128Mi\" is approximately:",ar:"memory: \"128Mi\" تساوي تقريبًا:",
+o:[["134 MB","134 ميجابايت"],["128 GB","128 جيجابايت"],["100 MB","100 ميجابايت"],["1.28 GB","1.28 جيجابايت"]],a:0,
+xe:"Mi = mebibytes (binary MB): 128Mi ≈ 134 MB; 512Mi ≈ 536 MB.",xa:"Mi هي ميبي‌بايت (ميجابايت ثنائية): 128Mi ≈ 134 ميجابايت، و 512Mi ≈ 536 ميجابايت.",r:"4·22, 4·25"},
+{t:"p8",k:"mcq",en:"What happens when a container tries to use more CPU than its limit?",ar:"ماذا يحدث عندما تحاول الحاوية استخدام معالج أكثر من الحد (limit)؟",
+o:[["It is throttled (slowed down)","يتم إبطاؤها (Throttled)"],["It is killed with OOMKilled","تُقتل بحالة OOMKilled"],["The node restarts","تُعاد تشغيل العقدة"],["Nothing; CPU limits are ignored","لا شيء؛ حدود المعالج تُتجاهل"]],a:0,
+xe:"CPU over limit → throttling; memory over limit → OOMKilled.",xa:"تجاوز حد المعالج ← إبطاء، وتجاوز حد الذاكرة ← OOMKilled.",r:"4·24"},
+{t:"p8",k:"mcq",en:"What happens when a container's memory grows beyond its limit (e.g. 512Mi)?",ar:"ماذا يحدث عندما تتجاوز ذاكرة الحاوية الحد المسموح (مثلًا 512Mi)؟",
+o:[["It is terminated with OOMKilled and restarted","تُنهى بحالة OOMKilled ثم يُعاد تشغيلها"],["It is throttled","يتم إبطاؤها"],["Memory is borrowed from other Pods","تستعير ذاكرة من Pods أخرى"],["The limit is raised automatically","يُرفع الحد تلقائيًا"]],a:0,
+xe:"Exceeding the memory limit kills the container (OOMKilled).",xa:"تجاوز حد الذاكرة يؤدي لقتل الحاوية (OOMKilled).",r:"4·25, 4·27"},
+{t:"p8",k:"tf",en:"Kubernetes uses resource requests to decide where to place a Pod and whether a node has enough capacity.",ar:"يستخدم Kubernetes قيم requests لتحديد مكان وضع الـ Pod وما إذا كانت العقدة لديها سعة كافية.",a:true,
+xe:"Correct. Requests drive scheduling decisions.",xa:"صحيح. الـ requests هي أساس قرارات الجدولة.",r:"4·23"},
+{t:"p8",k:"mcq",en:"What does a HorizontalPodAutoscaler actually change?",ar:"ما الذي يغيّره الـ HorizontalPodAutoscaler فعليًا؟",
+o:[["spec.replicas of the target Deployment (Deployment → ReplicaSet → Pods)","قيمة spec.replicas في الـ Deployment المستهدف (Deployment ← ReplicaSet ← Pods)"],["The CPU limit of each Pod","حد المعالج لكل Pod"],["The Service type","نوع الـ Service"],["The Pods directly, bypassing the Deployment","الـ Pods مباشرة متجاوزًا الـ Deployment"]],a:0,
+xe:"HPA decides HOW MANY; it targets a Deployment (not a Service) and only changes spec.replicas.",xa:"الـ HPA يحدد «كم عدد»، ويستهدف Deployment (وليس Service)، ولا يغيّر إلا spec.replicas.",r:"4·31–32"},
+{t:"p8",k:"mcq",en:"An HPA has minReplicas 2, maxReplicas 10 and averageUtilization 70% for CPU. Average CPU is 90%. What happens?",ar:"HPA مضبوط على minReplicas 2 و maxReplicas 10 و averageUtilization 70% للمعالج. متوسط استخدام المعالج 90%. ماذا يحدث؟",
+o:[["It scales up (adds Pods, up to 10)","يزيد عدد الـ Pods (حتى 10 كحد أقصى)"],["It scales down","يقلل عدد الـ Pods"],["Nothing changes","لا يتغير شيء"],["It deletes the Deployment","يحذف الـ Deployment"]],a:0,
+xe:"Above 70% → scale up; ≈70% → stable; below 70% → scale down, but never below 2.",xa:"فوق 70% ← زيادة، حوالي 70% ← ثبات، تحت 70% ← تقليل بشرط ألا يقل عن 2.",r:"4·33–35"},
+{t:"p8",k:"short",en:"What can happen if you do not set resource requests and limits, and why does an HPA need min/max replicas?",ar:"ماذا قد يحدث إذا لم تحدد requests و limits للموارد، ولماذا يحتاج الـ HPA إلى حد أدنى وأقصى للنسخ؟",
+me:"Without requests/limits the Pod may be scheduled anywhere, can consume unlimited CPU and memory, and one Pod can crash the entire node. HPA needs limits because without them the system might scale infinitely (overloading the cluster) or scale to zero (causing service downtime); e.g. min 2 under low load, max 10 under high load.",
+ma:"بدون requests و limits قد يُجدوَل الـ Pod في أي مكان، ويستهلك معالجًا وذاكرة بلا حدود، وقد يتسبب Pod واحد في تعطل العقدة كلها. ويحتاج الـ HPA لحدود لأنه بدونها قد يتوسع النظام بلا نهاية فيُثقل الـ Cluster، أو ينزل إلى صفر فتتوقف الخدمة؛ مثلًا حد أدنى 2 عند الحمل المنخفض وحد أقصى 10 عند الحمل العالي.",r:"4·29, 4·33"}
+];
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BANKS={theory:{T:TOPICS,Q:Q,docs:[["Cloud Computing Overview","نظرة عامة على الحوسبة السحابية"],["Cloud Computing Mainstream Technologies","التقنيات الرئيسية للحوسبة السحابية"],["Storage Resource Management","إدارة موارد التخزين"]]},practical:{T:PTOPICS,Q:PQ,docs:PDOCS}};
+const ALLT=[...TOPICS,...PTOPICS];
+let P={lang:"both",mode:"study",bank:"theory",sel:{theory:TOPICS.map(t=>t.id),practical:PTOPICS.map(t=>t.id)},count:20,perQ:1};
+try{const s=JSON.parse(localStorage.getItem("ccq-prefs")||"null");if(s){if(Array.isArray(s.sel))s.sel={theory:s.sel,practical:P.sel.practical};P=Object.assign(P,s)}}catch(e){}
+const B=()=>BANKS[P.bank];
+const save=()=>{try{localStorage.setItem("ccq-prefs",JSON.stringify(P))}catch(e){}};
+let S=null,tick=null;
+
+const UI={
+start:["Start","ابدأ"],topics:["Choose topics","اختر الموضوعات"],all:["Select all","تحديد الكل"],none:["Clear","إلغاء التحديد"],
+count:["Number of questions","عدد الأسئلة"],allq:["All","الكل"],perq:["Time per question (exam)","الوقت لكل سؤال (امتحان)"],min:["min","دقيقة"],
+qs:["questions","سؤال"],study:["Study mode: you see the right answer and its explanation after each question.","وضع المذاكرة: تظهر الإجابة الصحيحة وشرحها بعد كل سؤال."],
+exam:["Exam mode: timed, no hints; you see your score and every answer at the end.","وضع الامتحان: بوقت محدد ومن غير تلميحات، والنتيجة وكل الإجابات تظهر في الآخر."],
+setupH:["Practice questions","أسئلة التدريب"],theory:["Theory","النظري"],practical:["Practical","العملي"],files:["Source files","ملفات المصدر"],
+tf:["True","صح"],ff:["False","خطأ"],next:["Next","التالي"],prev:["Previous","السابق"],finish:["Finish","إنهاء"],submit:["Submit exam","تسليم الامتحان"],
+correct:["Correct","إجابة صحيحة"],wrong:["Not quite","إجابة خاطئة"],theAns:["Correct answer","الإجابة الصحيحة"],
+show:["Show model answer","اعرض نموذج الإجابة"],model:["Model answer","نموذج الإجابة"],got:["I got it","إجابتي صحيحة"],miss:["I missed it","إجابتي ناقصة"],
+write:["Write your answer…","اكتب إجابتك…"],slide:["Source: file · slide","المرجع: ملف · شريحة"],
+quit:["Quit","خروج"],q:["Question","سؤال"],of:["of","من"],
+mcq:["Multiple choice","اختيار من متعدد"],tfk:["True / False","صح أم خطأ"],short:["Short answer","سؤال مقالي"],
+res:["Your result","نتيجتك"],graded:["graded","مصحّح"],byTopic:["By topic","حسب الموضوع"],
+review:["Review answers","مراجعة الإجابات"],fAll:["All","الكل"],fWrong:["Wrong only","الخطأ فقط"],fPend:["To self-mark","للتقييم الذاتي"],
+retry:["Retry wrong questions","أعد الأسئلة الخاطئة"],newS:["New session","جلسة جديدة"],
+yours:["Your answer","إجابتك"],noAns:["No answer","لم تُجب"],pend:["Mark it yourself","قيّم إجابتك بنفسك"],
+selfNote:["Short answers count once you mark them.","الأسئلة المقالية تُحسب بعد ما تقيّمها بنفسك."],
+unans:["unanswered questions. Submit anyway?","أسئلة بدون إجابة. هل تريد التسليم؟"],yes:["Yes","نعم"],no:["Cancel","إلغاء"],
+switchQ:["Restart these same questions in","إعادة نفس الأسئلة في"],studyN:["study mode","وضع المذاكرة"],examN:["exam mode","وضع الامتحان"],
+quitQ:["Quit this session? Your progress will be lost.","الخروج من الجلسة؟ سيضيع التقدم الحالي."],
+timeUp:["Time is up — the exam was submitted.","انتهى الوقت وتم تسليم الامتحان."],
+review_note:["Prepared from the course slides for internal training. Please report any error.","مُعدّ من شرائح المادة للتدريب الداخلي. برجاء الإبلاغ عن أي خطأ."]
+};
+const u=k=>UI[k][P.lang==="en"?0:1];
+// bilingual content
+function T(en,ar){
+ if(P.lang==="en")return `<span lang="en" dir="ltr">${esc(en)}</span>`;
+ if(P.lang==="ar")return `<span lang="ar" dir="rtl">${esc(ar)}</span>`;
+ if(en===ar)return `<span lang="en" dir="auto">${esc(en)}</span>`;
+ return `<span lang="ar" dir="rtl">${esc(ar)}</span><span lang="en" dir="ltr">${esc(en)}</span>`;
+}
+const D=(cls,en,ar)=>`<div class="dual ${cls||""}">${T(en,ar)}</div>`;
+const topic=id=>ALLT.find(t=>t.id===id);
+const kindLabel=k=>u(k==="tf"?"tfk":k);
+const refText=r=>{const docs=BANKS[S&&S.bank||P.bank].docs;return r.split(", ").map(p=>{const [f,s]=p.split("·");const d=docs[+f-1]||["File "+f,"ملف "+f];return P.lang==="en"?`${d[0]} · slide ${s}`:`${d[1]} · شريحة ${s}`}).join(" | ")};
+const code=q=>q.c?`<pre class="code" dir="ltr">${esc(q.c)}</pre>`:"";
+
+function applyChrome(){
+ document.documentElement.lang=P.lang==="en"?"en":"ar";
+ document.documentElement.dir=P.lang==="en"?"ltr":"rtl";
+ document.querySelectorAll("#modeSeg button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===P.mode);b.textContent=P.lang==="en"?(b.dataset.m==="study"?"Study":"Exam"):(b.dataset.m==="study"?"مذاكرة":"امتحان")});
+ document.querySelectorAll("#langSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===P.lang));
+ $("#title").innerHTML=P.lang==="en"?'Cloud computing exam practice<small>Theory & practical · النظري والعملي</small>':'تدريب امتحان الحوسبة السحابية<small>النظري والعملي · Theory & practical</small>';
+}
+function show(v){["setup","quiz","results"].forEach(x=>$("#"+x).hidden=x!==v);window.scrollTo(0,0)}
+function render(){applyChrome();if(!S)renderSetup();else if(S.done)renderResults();else renderQuiz()}
+
+// ---------- setup
+function renderSetup(){
+ show("setup");
+ const b=B(),sel=P.sel[P.bank],avail=b.Q.filter(q=>sel.includes(q.t)).length;
+ const counts=[10,20,40,"all"];
+ $("#setup").innerHTML=`<div class="banks">${["theory","practical"].map(k=>`<button class="bank" data-b="${k}" aria-pressed="${P.bank===k}"><b>${u(k)}</b><span>${BANKS[k].Q.length} ${u("qs")}</span></button>`).join("")}</div>
+ <h2>${u("setupH")} — ${u(P.bank)}</h2><p class="lead">${u("files")}: ${b.docs.map((d,i)=>`${i+1}. ${esc(P.lang==="en"?d[0]:d[1])}`).join(" · ")}</p>
+ <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><b>${u("topics")}</b><span><button class="linkb" id="selAll">${u("all")}</button><button class="linkb" id="selNone">${u("none")}</button></span></div>
+ <div class="topics">${b.T.map(t=>{const n=b.Q.filter(q=>q.t===t.id).length;const on=sel.includes(t.id);
+  return `<button class="tp" data-t="${t.id}" aria-pressed="${on}"><span class="box">${on?"✓":""}</span><span><b>${P.lang==="en"?esc(t.en):esc(t.ar)}</b>${P.lang==="both"?`<span class="m" lang="en" dir="ltr" style="display:block">${esc(t.en)}</span>`:""}<span class="m">${n} ${u("qs")} · ${P.lang==="en"?"File":"ملف"} ${t.doc}</span></span></button>`}).join("")}</div>
+ <div class="row">
+  <div class="fld"><label>${u("count")}</label><div class="chips">${counts.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${P.count===c}">${c==="all"?u("allq")+` (${avail})`:c}</button>`).join("")}</div></div>
+  ${P.mode==="exam"?`<div class="fld"><label>${u("perq")}</label><div class="chips">${[0.5,1,1.5,2].map(m=>`<button class="chip" data-p="${m}" aria-pressed="${P.perQ===m}">${m} ${u("min")}</button>`).join("")}</div></div>`:""}
+ </div>
+ <div class="summary"><p>${u(P.mode)}</p><button class="btn" id="go" ${avail?"":"disabled"}>${u("start")} · ${P.count==="all"?avail:Math.min(P.count,avail)} ${u("qs")}</button></div>
+ <p class="note">${u("review_note")}</p>`;
+ $("#setup").querySelectorAll(".tp").forEach(b=>b.onclick=()=>{const id=b.dataset.t;P.sel[P.bank]=sel.includes(id)?sel.filter(x=>x!==id):[...sel,id];save();renderSetup()});
+ $("#setup").querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{P.bank=x.dataset.b;save();renderSetup()});
+ $("#selAll").onclick=()=>{P.sel[P.bank]=b.T.map(t=>t.id);save();renderSetup()};
+ $("#selNone").onclick=()=>{P.sel[P.bank]=[];save();renderSetup()};
+ $("#setup").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{P.count=b.dataset.c==="all"?"all":+b.dataset.c;save();renderSetup()});
+ $("#setup").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{P.perQ=+b.dataset.p;save();renderSetup()});
+ $("#go").onclick=()=>{const pool=shuffle(b.Q.filter(q=>sel.includes(q.t)));start(pool.slice(0,P.count==="all"?pool.length:P.count))};
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ---------- session
+function start(list){
+ clearInterval(tick);
+ S={mode:P.mode,bank:P.bank,items:list.map(q=>({q,ord:q.k==="mcq"?shuffle([0,1,2,3]):null,ans:null,txt:"",rev:false,self:null})),i:0,done:false};
+ if(S.mode==="exam"){S.deadline=Date.now()+Math.round(list.length*P.perQ*60000);tick=setInterval(updTimer,500)}
+ render();
+}
+function isRight(it){const q=it.q;if(q.k==="short")return it.self;if(it.ans===null)return false;return q.k==="tf"?it.ans===q.a:it.ans===q.a}
+function updTimer(){
+ if(!S||S.done||S.mode!=="exam")return clearInterval(tick);
+ const left=Math.max(0,S.deadline-Date.now()),el=$("#tmr");
+ if(el){const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);el.textContent=`${m}:${String(s).padStart(2,"0")}`;el.classList.toggle("low",left<60000)}
+ if(left<=0){finish(true)}
+}
+function finish(auto){clearInterval(tick);S.done=true;S.auto=!!auto;S.filter="all";render()}
+
+function renderQuiz(){
+ show("quiz");
+ const it=S.items[S.i],q=it.q,n=S.items.length,exam=S.mode==="exam";
+ const answered=S.items.filter(x=>x.ans!==null||x.txt.trim()||x.rev).length;
+ const locked=!exam&&it.rev;
+ let body="";
+ if(q.k==="mcq"||q.k==="tf"){
+  const opts=q.k==="tf"?[[true,UI.tf],[false,UI.ff]]:it.ord.map(ix=>[ix,q.o[ix]]);
+  body=`<div class="opts">${opts.map(([v,lab],n)=>{
+   let c="";if(locked){if(v===q.a)c="ok";else if(v===it.ans)c="no"}else if(v===it.ans)c="sel";
+   return `<button class="opt ${c}" data-v="${v}" ${locked?"disabled":""}><span class="k">${q.k==="tf"?(v?"✓":"✗"):"ABCD"[n]}</span>${D("",lab[0],lab[1])}</button>`}).join("")}</div>`;
+ }else{
+  body=`<textarea id="txt" placeholder="${u("write")}" ${locked?"readonly":""}>${esc(it.txt)}</textarea>`;
+  if(!exam&&!it.rev)body+=`<div class="nav" style="margin-top:12px"><button class="btn alt" id="reveal">${u("show")}</button></div>`;
+ }
+ let fb="";
+ if(locked){
+  if(q.k==="short"){
+   fb=`<div class="fb"><h4>${u("model")}</h4>${D("",q.me,q.ma)}<div class="ref">${refText(q.r)}</div>
+   <div class="self"><button class="y ${it.self===true?"on":""}" data-s="1">${u("got")}</button><button class="n ${it.self===false?"on":""}" data-s="0">${u("miss")}</button></div></div>`;
+  }else{
+   const ok=isRight(it);
+   fb=`<div class="fb ${ok?"ok":"no"}"><h4>${u(ok?"correct":"wrong")}</h4>${D("",q.xe,q.xa)}<div class="ref">${refText(q.r)}</div></div>`;
+  }
+ }
+ const last=S.i===n-1;
+ $("#quiz").innerHTML=`<div class="bar"><span class="meta">${u(S.bank)} · ${u("q")} ${S.i+1} ${u("of")} ${n}</span><div class="prog"><i style="width:${(answered/n*100).toFixed(1)}%"></i></div>${exam?`<span class="timer" id="tmr"></span>`:""}<button class="linkb" id="quit">${u("quit")}</button></div>
+ <article class="card"><span class="tag">${esc(P.lang==="en"?topic(q.t).en:topic(q.t).ar)}</span><span class="tag">${kindLabel(q.k)}</span>
+ ${D("qtext",q.en,q.ar)}${code(q)}${body}${fb}</article>
+ <div class="nav"><button class="btn alt" id="prev" ${S.i===0?"disabled":""}>${u("prev")}</button>
+ ${exam?(last?`<button class="btn" id="sub">${u("submit")}</button>`:`<button class="btn" id="next">${u("next")}</button>`):
+  (last?`<button class="btn" id="sub" ${it.rev?"":"disabled"}>${u("finish")}</button>`:`<button class="btn" id="next" ${it.rev?"":"disabled"}>${u("next")}</button>`)}</div>
+ <div class="grid">${S.items.map((x,k)=>{let c=k===S.i?"cur":"";if(exam){if(x.ans!==null||x.txt.trim())c+=" done"}else if(x.rev){c+=x.q.k==="short"?(x.self===true?" g":x.self===false?" r":" done"):(isRight(x)?" g":" r")}
+  return `<button class="${c}" data-g="${k}" aria-label="${u("q")} ${k+1}">${k+1}</button>`}).join("")}</div>
+ ${exam&&!last?`<div class="nav"><span></span><button class="linkb" id="sub2">${u("submit")}</button></div>`:""}`;
+ // events
+ $("#quiz").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{let v=b.dataset.v;v=q.k==="tf"?v==="true":+v;it.ans=v;if(!exam)it.rev=true;renderQuiz()});
+ const ta=$("#txt");if(ta)ta.oninput=()=>{it.txt=ta.value};
+ const rv=$("#reveal");if(rv)rv.onclick=()=>{it.rev=true;renderQuiz()};
+ $("#quiz").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{it.self=b.dataset.s==="1";renderQuiz()});
+ $("#prev").onclick=()=>{S.i--;renderQuiz();window.scrollTo(0,0)};
+ const nx=$("#next");if(nx)nx.onclick=()=>{S.i++;renderQuiz();window.scrollTo(0,0)};
+ const sb=$("#sub")||null,sb2=$("#sub2");
+ const trySub=()=>{if(!exam)return finish();const un=S.items.filter(x=>x.ans===null&&!x.txt.trim()).length;if(un)confirmDlg(`${un} ${u("unans")}`,()=>finish());else finish()};
+ if(sb)sb.onclick=trySub;if(sb2)sb2.onclick=trySub;
+ $("#quiz").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.i=+b.dataset.g;renderQuiz()});
+ $("#quit").onclick=()=>confirmDlg(u("quitQ"),()=>{clearInterval(tick);S=null;render()});
+ if(exam)updTimer();
+}
+
+// ---------- results
+function renderResults(){
+ show("results");
+ const its=S.items,gr=its.filter(x=>x.q.k!=="short"||x.self!==null),right=its.filter(x=>isRight(x)===true).length;
+ const pct=gr.length?Math.round(right/gr.length*100):0,pending=its.length-gr.length;
+ const byT=BANKS[S.bank].T.map(t=>{const a=its.filter(x=>x.q.t===t.id&&(x.q.k!=="short"||x.self!==null));return {t,n:a.length,r:a.filter(isRight).length}}).filter(o=>o.n);
+ const f=S.filter;
+ const list=its.map((x,k)=>({x,k})).filter(({x})=>f==="all"||(f==="wrong"&&(x.q.k==="short"?x.self===false:!isRight(x)))||(f==="pend"&&x.q.k==="short"&&x.self===null));
+ const optLab=(q,v)=>{if(v===null)return u("noAns");if(q.k==="tf")return UI[v?"tf":"ff"][P.lang==="en"?0:1];const o=q.o[v];return P.lang==="en"?o[0]:P.lang==="ar"?o[1]:o[1]+" — "+o[0]};
+ $("#results").innerHTML=`${S.auto?`<p class="fb no" style="margin-top:0">${u("timeUp")}</p>`:""}<h2>${u("res")}</h2>
+ <div class="score"><div><div class="big">${pct}%</div><p class="meta" style="margin:6px 0 0">${right} / ${gr.length} ${u("graded")}${pending?` · ${pending} ${u("pend")}`:""}</p></div>
+ <div class="tbars"><b>${u("byTopic")}</b>${byT.map(o=>`<div class="tb"><span>${esc(P.lang==="en"?o.t.en:o.t.ar)}</span><span class="n">${o.r}/${o.n}</span><span class="tr"><i style="width:${o.r/o.n*100}%"></i></span></div>`).join("")}</div></div>
+ <div class="nav" style="justify-content:flex-start"><button class="btn" id="retry" ${its.some(x=>isRight(x)===false||(x.q.k==="short"&&x.self!==true))?"":"disabled"}>${u("retry")}</button><button class="btn alt" id="newS">${u("newS")}</button></div>
+ ${pending?`<p class="note">${u("selfNote")}</p>`:""}
+ <h3 style="margin:30px 0 0">${u("review")}</h3>
+ <div class="filters">${["all","wrong","pend"].map(k=>`<button class="chip" data-f="${k}" aria-pressed="${f===k}">${u(k==="all"?"fAll":k==="wrong"?"fWrong":"fPend")}</button>`).join("")}</div>
+ ${list.map(({x,k})=>{const q=x.q;let st,cls;
+  if(q.k==="short"){cls=x.self===null?"pend":x.self?"ok":"no";st=x.self===null?u("pend"):u(x.self?"correct":"wrong")}else{cls=isRight(x)?"ok":"no";st=u(isRight(x)?"correct":"wrong")}
+  return `<div class="rv"><span class="st ${cls}">${k+1}. ${st}</span> <span class="meta">· ${esc(P.lang==="en"?topic(q.t).en:topic(q.t).ar)}</span>
+  ${D("qtext",q.en,q.ar).replace('class="dual qtext"','class="dual qtext" style="font-size:17px;margin:8px 0"')}${code(q)}
+  ${q.k==="short"?`<p class="ans"><b>${u("yours")}:</b> ${x.txt.trim()?esc(x.txt):u("noAns")}</p><div class="fb"><h4>${u("model")}</h4>${D("",q.me,q.ma)}<div class="ref">${refText(q.r)}</div>
+   <div class="self"><button class="y ${x.self===true?"on":""}" data-k="${k}" data-s="1">${u("got")}</button><button class="n ${x.self===false?"on":""}" data-k="${k}" data-s="0">${u("miss")}</button></div></div>`:
+  `<p class="ans"><b>${u("yours")}:</b> ${esc(optLab(q,x.ans))}</p>${isRight(x)?"":`<p class="ans"><b>${u("theAns")}:</b> ${esc(optLab(q,q.a))}</p>`}<div class="fb ${isRight(x)?"ok":"no"}">${D("",q.xe,q.xa)}<div class="ref">${refText(q.r)}</div></div>`}
+  </div>`}).join("")}`;
+ $("#results").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;renderResults()});
+ $("#results").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.items[+b.dataset.k].self=b.dataset.s==="1";const y=window.scrollY;renderResults();window.scrollTo(0,y)});
+ $("#retry").onclick=()=>start(shuffle(its.filter(x=>x.q.k==="short"?x.self!==true:!isRight(x)).map(x=>x.q)));
+ $("#newS").onclick=()=>{S=null;render()};
+}
+
+function confirmDlg(msg,ok){
+ const d=document.createElement("div");d.className="dlg";
+ d.innerHTML=`<div role="dialog" aria-modal="true"><p>${esc(msg)}</p><div class="nav"><button class="btn" id="dy">${u("yes")}</button><button class="btn alt" id="dn">${u("no")}</button></div></div>`;
+ document.body.appendChild(d);d.querySelector("#dy").focus();
+ d.querySelector("#dy").onclick=()=>{d.remove();ok()};d.querySelector("#dn").onclick=()=>d.remove();
+}
+
+// header controls
+document.querySelectorAll("#langSeg button").forEach(b=>b.onclick=()=>{P.lang=b.dataset.l;save();render()});
+document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{
+ const m=b.dataset.m;if(m===P.mode&&(!S||S.mode===m))return;
+ if(S&&!S.done&&S.mode!==m){confirmDlg(`${u("switchQ")} ${u(m==="study"?"studyN":"examN")}?`,()=>{P.mode=m;save();start(S.items.map(x=>x.q))});return}
+ P.mode=m;save();if(S&&S.done){S=null}render();
+});
+document.addEventListener("keydown",e=>{
+ if(!S||S.done||$("#quiz").hidden||document.querySelector(".dlg")||e.target.tagName==="TEXTAREA")return;
+ const k=e.key;const ops=[...document.querySelectorAll(".opt:not(:disabled)")];
+ if(/^[1-4]$/.test(k)&&ops[+k-1]){ops[+k-1].click()}
+ else if(k==="Enter"){const n=$("#next")||$("#sub");if(n&&!n.disabled)n.click()}
+});
+render();
+}
+</script>
+</body>
+</html>
