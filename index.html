@@ -1609,6 +1609,105 @@ const RS_BANKS={
  p3:{label:["Lectures 4–5: Results & discussion","المحاضرات 4–5: النتايج والمناقشة"],T:rsel(["r7","r8"]),Q:rq(["r7","r8"]),unit:"slide",docs:RDOCS},
  p4:{label:["Lectures 6–7: Figures, conclusion & references","المحاضرات 6–7: الأشكال والخاتمة والمراجع"],T:rsel(["r9","r10","r11"]),Q:rq(["r9","r10","r11"]),unit:"slide",docs:RDOCS}
 };
+// ---------- Exercises bank (calculations), generated with step-by-step solutions
+(function(){
+const X=[];let n=0;
+const uniq=(ans,ds)=>{const o=[ans];for(const d of ds){const s=String(d);if(!o.includes(s)&&o.length<4)o.push(s)}let k=1;while(o.length<4){const s=String(+ans+k*(k%2?1:-1)*Math.ceil(k/2)+0);if(!o.includes(s)&&+s>=0)o.push(s);k++}return o.map(s=>[s,TR(s)])};
+const TRM={"Equal":"متساويين","Cannot be compared":"ماينفعش نقارن","Too general":"عام أوي","Too long":"طويل أوي","Uncommon abbreviation":"اختصار مش مشهور","It is a question":"لأنه سؤال","Vague":"غامض","It contains a reference":"فيه مرجع","Pneumonia":"Pneumonia (كلمة واحدة)","Report actual evaluation metrics and numerical results":"اكتب مقاييس التقييم والنتايج بالأرقام","Add the word 'amazing'":"ضيف كلمة «amazing»","Delete the results part":"امسح جزء النتايج","Cite a figure":"اشير لشكل","Inconsistency":"عدم تطابق (Inconsistency)","Exaggerated claim":"مبالغة","Unclear abbreviation":"اختصار مش واضح","Too many keywords":"كلمات مفتاحية كتير"};
+const TR=s=>TRM[s]||s.replace(/^Journal (\w)$/,"المجلة $1").replace(/ points$/," نقطة").replace(/^(AM|MFF), \+([\d.]+) نقطة$/,"$1، +$2 نقطة");
+const add=(t,lv,en,ar,ans,ds,xe,xa,h,ref)=>X.push({id:"RX"+String(++n).padStart(3,"0"),t,lv,k:"mcq",en,ar,o:uniq(String(ans),ds),a:0,xe,xa,h,r:ref});
+const f1=v=>(Math.round(v*10)/10).toFixed(1),f2=v=>(Math.round(v*100)/100).toFixed(2);
+// --- CiteScore
+[[1000,200,2021,2025],[1500,300,2020,2024],[900,150,2022,2026],[2400,600,2021,2025],[750,250,2019,2023],[3600,450,2022,2026],[1280,320,2020,2024],[560,140,2021,2025]].forEach(([c,d,y1,y2],i)=>{
+ const ans=f1(c/d);
+ add("e1",i<3?1:2,`A journal's documents published ${y1}–${y1+3} received ${c.toLocaleString("en")} citations in that period, and ${d} eligible documents were published in the same period. What is its CiteScore ${y2}?`,
+ `مجلة أبحاثها المنشورة من ${y1} لـ ${y1+3} جالها ${c.toLocaleString("en")} استشهاد في نفس الفترة، ونشرت ${d} بحث مؤهل في نفس الفترة. الـ CiteScore ${y2} بتاعها كام؟`,
+ ans,[f2(d/c),f1(c/d/4),String(c-d),f1(c/d*4)],
+ `CiteScore = citations ÷ documents (same four-year window)\n= ${c} ÷ ${d} = ${ans}\nMeaning: each document received ${ans} citations on average.`,
+ `القانون: CiteScore = عدد الاستشهادات ÷ عدد الأبحاث (في نفس الـ 4 سنين)\nالخطوة 1: الاستشهادات = ${c}\nالخطوة 2: الأبحاث = ${d}\nالخطوة 3: ${c} ÷ ${d} = ${ans}\nالمعنى: كل بحث في المتوسط اتستشهد بيه ${ans} مرة.\nانتبه: ماتقسمش على 4 سنين، ومتقلبش القسمة.`,
+ ["Citations ÷ documents. Don't divide by the years.","الاستشهادات ÷ عدد الأبحاث، وماتقسمش على عدد السنين."],"1·23")});
+[[4.0,250],[6.5,200],[3.2,500],[8.0,125]].forEach(([cs,d])=>{const ans=String(Math.round(cs*d));
+ add("e1",2,`A journal has a CiteScore of ${cs.toFixed(1)} and published ${d} eligible documents in the four-year window. How many citations did those documents receive?`,
+ `مجلة الـ CiteScore بتاعها ${cs.toFixed(1)}، ونشرت ${d} بحث مؤهل في فترة الـ 4 سنين. الأبحاث دي جالها كام استشهاد؟`,
+ ans,[f1(d/cs),String(Math.round(cs+d)),String(Math.round(cs*d*4))],
+ `CiteScore = citations ÷ documents, so citations = CiteScore × documents = ${cs.toFixed(1)} × ${d} = ${ans}.`,
+ `القانون: CiteScore = الاستشهادات ÷ الأبحاث\nيبقى الاستشهادات = CiteScore × الأبحاث\n= ${cs.toFixed(1)} × ${d} = ${ans}`,
+ ["Reverse the formula: multiply.","اقلب القانون: اضرب."],"1·23")});
+[[["A",1200,300],["B",2000,800]],[["A",900,100],["B",2700,450]],[["A",5000,2500],["B",1800,600]]].forEach(([a,b])=>{
+ const ca=a[1]/a[2],cb=b[1]/b[2],w=ca>cb?"A":"B";
+ add("e1",3,`Journal A: ${a[1]} citations / ${a[2]} documents. Journal B: ${b[1]} citations / ${b[2]} documents (same four-year window). Which journal has the higher CiteScore?`,
+ `مجلة A: ${a[1]} استشهاد / ${a[2]} بحث. مجلة B: ${b[1]} استشهاد / ${b[2]} بحث (نفس فترة الـ 4 سنين). أنهي مجلة الـ CiteScore بتاعها أعلى؟`,
+ `Journal ${w}`,[`Journal ${w==="A"?"B":"A"}`,"Equal","Cannot be compared"],
+ `A = ${a[1]} ÷ ${a[2]} = ${f1(ca)}; B = ${b[1]} ÷ ${b[2]} = ${f1(cb)}. Journal ${w} is higher. More total citations does not mean a higher CiteScore.`,
+ `احسب لكل مجلة لوحدها:\nA = ${a[1]} ÷ ${a[2]} = ${f1(ca)}\nB = ${b[1]} ÷ ${b[2]} = ${f1(cb)}\nيبقى المجلة ${w} أعلى.\nالدرس: عدد الاستشهادات الأكبر مش معناه CiteScore أعلى؛ المهم المتوسط لكل بحث.`,
+ ["Compute both averages first.","احسب المتوسط لكل مجلة الأول."],"1·23")});
+// --- h-index / i10
+const H=c=>{const s=[...c].sort((x,y)=>y-x);let h=0;s.forEach((v,i)=>{if(v>=i+1)h=i+1});return h};
+const steps=(c,lang)=>{const s=[...c].sort((x,y)=>y-x),h=H(c);return s.map((v,i)=>lang==="ar"?`الورقة ${i+1}: ${v} استشهاد ← ${v>=i+1?`${v} ≥ ${i+1} ✔`:`${v} أقل من ${i+1} ✘`}`:`Paper ${i+1}: ${v} → ${v>=i+1?`${v} ≥ ${i+1} yes`:`${v} < ${i+1} no`}`).join("\n")};
+const HS=[[50,25,12,8,5,3],[30,18,9,6,2],[100,40,22,15,11,9,4],[7,6,5,4,3,2,1],[12,10,8,3,1],[45,33,30,20,18,16,10,2],[3,2,2,1],[25,20,14,10,9,9,8,8,1],[60,6,6,6,6,6,6],[15,15,15,15]];
+const HU=[[3,25,8,50,12,5],[2,9,30,6,18],[1,40,11,9,100,4,22,15],[10,1,12,8,3]];
+HS.forEach((c,i)=>{const h=H(c);
+ add("e2",i<3?1:i<7?2:3,`A researcher's papers have these citation counts (sorted): ${c.join(", ")}. What is the h-index?`,
+ `باحث أوراقه عليها عدد الاستشهادات ده (متر تب): ${c.join("، ")}. الـ h-index كام؟`.replace("متر تب","مترتب"),
+ h,[h+1,h-1,c.length,c.filter(v=>v>=10).length],
+ `Compare each paper's rank with its citations:\n${steps(c,"en")}\nThe highest rank that still satisfies the condition is ${h}, so h-index = ${h}.`,
+ `القاعدة: h = أكبر رقم ترتيب يكون عدد استشهاداته أكبر من أو يساوي الترتيب نفسه.\n${steps(c,"ar")}\nآخر ✔ عند الورقة ${h}، يبقى الـ h-index = ${h}.\nيعني الباحث عنده ${h} أوراق، كل واحدة عليها ${h} استشهاد على الأقل.`,
+ ["Write rank next to citations and find the last 'yes'.","اكتب الترتيب جنب الاستشهادات ودوّر على آخر ✔."],"1·30")});
+HU.forEach(c=>{const h=H(c);
+ add("e2",3,`A researcher's citation counts are listed in no particular order: ${c.join(", ")}. What is the h-index?`,
+ `استشهادات باحث مكتوبة من غير ترتيب: ${c.join("، ")}. الـ h-index كام؟`,
+ h,[h+1,h-1,c.length,c[h-1]],
+ `Step 1: sort descending: ${[...c].sort((x,y)=>y-x).join(", ")}.\n${steps(c,"en")}\nh-index = ${h}.`,
+ `الخطوة 1 (مهمة جدًا): رتّب من الأكبر للأصغر: ${[...c].sort((x,y)=>y-x).join("، ")}\nالخطوة 2: قارن كل ورقة بترتيبها:\n${steps(c,"ar")}\nيبقى الـ h-index = ${h}.`,
+ ["Sort first!","رتّب الأول!"],"1·30")});
+[...HS.slice(0,8),...HU.slice(0,3)].forEach((c,i)=>{const s=[...c].sort((x,y)=>y-x),ans=c.filter(v=>v>=10).length,gt=c.filter(v=>v>10).length;
+ add("e3",i<3?1:i<7?2:3,`Citation counts: ${c.join(", ")}. What is the i10-index?`,`عدد الاستشهادات: ${c.join("، ")}. الـ i10-index كام؟`,
+ ans,[gt,H(c),c.length,ans+1],
+ `i10-index = number of papers with at least 10 citations (≥ 10, so exactly 10 counts).\n${s.map(v=>`${v}: ${v>=10?"yes":"no"}`).join(", ")}\nCount = ${ans}.`,
+ `القاعدة: i10-index = عدد الأوراق اللي عليها 10 استشهادات أو أكتر (يعني الـ 10 نفسها بتتحسب).\n${s.map(v=>`${v} ← ${v>=10?"✔":"✘"}`).join("\n")}\nعدد العلامات ✔ = ${ans}، يبقى الـ i10-index = ${ans}.`,
+ ["Count papers with ≥ 10. Exactly 10 counts too.","عِد الأوراق اللي عليها 10 أو أكتر، والـ 10 بتتحسب."],"1·31")});
+[[25,18,11,10,6,2],[40,12,10,9,3]].forEach(c=>{const h=H(c),i10=c.filter(v=>v>=10).length;
+ add("e3",3,`A Google Scholar profile shows citations: ${c.join(", ")}. Which pair (h-index, i10-index) is correct?`,`بروفايل على Google Scholar بيوري الاستشهادات: ${c.join("، ")}. أنهي زوج (h-index، i10-index) صح؟`,
+ `h = ${h}, i10 = ${i10}`,[`h = ${i10}, i10 = ${h}`,`h = ${h}, i10 = ${c.filter(v=>v>10).length}`,`h = ${c.length}, i10 = ${i10}`,`h = ${h+1}, i10 = ${i10}`],
+ `h-index:\n${steps(c,"en")}\n→ h = ${h}. i10: papers ≥ 10 → ${i10}.`,
+ `أولًا h-index:\n${steps(c,"ar")}\n← h = ${h}\nثانيًا i10: الأوراق اللي عليها 10 أو أكتر = ${i10}.`,
+ ["Compute each index separately.","احسب كل مقياس لوحده."],"1·30–31")});
+// --- percentage points from results tables
+[[97,91,"CNN"],[96.4,94.0,"EfficientNet-B0"],[96.35,91.90,"Baseline"],[84.6,81.2,"ResNet50"],[94.2,91.0,"image-only baseline"]].forEach(([p,b,name],i)=>{const d=f2(p-b);
+ add("e4",i<2?1:2,`The proposed model achieved ${p}% and ${name} achieved ${b}%. By how many percentage points did the proposed model outperform ${name}?`,
+ `الموديل المقترح جاب ${p}% و ${name} جاب ${b}%. الموديل المقترح اتفوق بكام نقطة مئوية (Percentage points)؟`,
+ d+" points",[f2((p-b)/b*100)+" points",f2(p+b)+" points",f2(p/b)+" points"],
+ `Percentage-point difference = ${p} − ${b} = ${d}. (Not a percent change.)`,
+ `الفرق بالنقاط المئوية = طرح عادي:\n${p} − ${b} = ${d} نقطة.\nانتبه: ده مش «نسبة تغير» (ماتقسمش على ${b}).`,
+ ["Just subtract.","اطرح وبس."],"5·6, 5·16")});
+add("e4",3,"Ablation: Baseline F1 91.90%, +AM 94.00%, +MFF 93.40%, Full 96.35%. Which component gave the larger individual improvement, and by how much?","Ablation: الـ Baseline F1 = 91.90%، و+AM = 94.00%، و+MFF = 93.40%، والكامل = 96.35%. أنهي جزء عمل تحسين أكبر لوحده، وبكام؟",
+ "AM, +2.10 points",["MFF, +1.50 points","AM, +4.45 points","MFF, +2.95 points"],
+ "AM: 94.00 − 91.90 = 2.10. MFF: 93.40 − 91.90 = 1.50. AM is larger. (Full vs baseline = 4.45.)",
+ "قارن كل جزء بالـ Baseline:\nAM: 94.00 − 91.90 = 2.10\nMFF: 93.40 − 91.90 = 1.50\nيبقى AM أكبر بـ 2.10 نقطة.\n(والموديل الكامل أعلى من الـ Baseline بـ 96.35 − 91.90 = 4.45.)",
+ ["Subtract each from the baseline.","اطرح كل واحد من الـ Baseline."],"5·17");
+add("e4",3,"Dataset A accuracy 97.0%, Dataset B (cross-dataset) accuracy 84.6% for the proposed model. What is the performance drop?","الموديل المقترح جاب 97.0% على Dataset A و 84.6% على Dataset B (Cross-dataset). الأداء نزل بكام؟",
+ "12.40 points",["15.60 points","84.60 points","11.40 points"],"97.0 − 84.6 = 12.4 percentage points.","97.0 − 84.6 = 12.4 نقطة. وده معناه إن الموديل أداءه بيقل لما يتجرب على بيانات مختلفة (مشكلة تعميم).",["Subtract.","اطرح."],"5·18");
+// --- writing exercises from the lectures
+const W=[
+["e5",2,"Exercise: what is the problem with «Artificial Intelligence in Healthcare» as a research title?","تمرين: إيه مشكلة «Artificial Intelligence in Healthcare» كعنوان بحث؟","Too general",["Too long","Uncommon abbreviation","It is a question"],"The slide classifies it as general.","العنوان مايقولش أنهي مشكلة ولا أنهي طريقة؛ عام أوي.","3·11"],
+["e5",2,"Exercise: what is the problem with «A Novel Hybrid Deep Learning Architecture Combining CNNs and LSTM Networks for Automated Detection of Arrhythmia from Electrocardiogram Signals»?","تمرين: إيه مشكلة «A Novel Hybrid Deep Learning Architecture Combining CNNs and LSTM Networks for Automated Detection of Arrhythmia from Electrocardiogram Signals»؟","Too long",["Too general","Vague","It contains a reference"],"Improved to: «A Hybrid CNN-LSTM Model for Automated ECG Arrhythmia Detection».","طويل أوي. التعديل: «A Hybrid CNN-LSTM Model for Automated ECG Arrhythmia Detection».","3·11–12"],
+["e5",3,"Exercise: which is the improved version of «A Deep Learning-Based Approach for Detecting Pneumonia in Chest X-Ray Images Using Convolutional Neural Networks»?","تمرين: أنهي التعديل الأحسن لـ «A Deep Learning-Based Approach for Detecting Pneumonia in Chest X-Ray Images Using Convolutional Neural Networks»؟","Convolutional Neural Networks for Pneumonia Detection in Chest X-Rays",["Pneumonia","A Perfect Deep Learning Approach for Pneumonia","Can Computers See?"],"Shorter, keeps the key terms at the beginning.","أقصر، ومحافظ على الكلمات المهمة، ومن غير مبالغة.","3·12"],
+["e5",3,"Exercise: shorten «The main objective of this research study is to investigate and examine the potential possibility of improving the performance of the proposed model.»","تمرين: اختصر «The main objective of this research study is to investigate and examine the potential possibility of improving the performance of the proposed model.»","This study investigates the potential performance improvement of the proposed model.",["The main objective of this research study is to investigate the model.","Investigating and examining is the objective.","The model is improved."],"Remove redundancy (research study, investigate and examine, potential possibility).","شيل التكرار: research study، و investigate and examine، و potential possibility.","3·24"],
+["e5",2,"Exercise: «The model achieved excellent performance.» in an abstract. What is the correction?","تمرين: «The model achieved excellent performance.» في الملخص. التصحيح إيه؟","Report actual evaluation metrics and numerical results",["Add the word 'amazing'","Delete the results part","Cite a figure"],"Omitting experimental results is a common abstract mistake.","حذف النتايج الفعلية غلطة شائعة؛ اكتب الأرقام.","3·33"],
+["e5",3,"Exercise: the title says «Multimodal», but the abstract describes only image input. What is this mistake?","تمرين: العنوان فيه «Multimodal» لكن الملخص بيوصف صور بس. دي غلطة إيه؟","Inconsistency",["Exaggerated claim","Unclear abbreviation","Too many keywords"],"Ensure consistency among the title, abstract and main body.","لازم العنوان والملخص والبحث يكونوا متطابقين.","3·33"]];
+W.forEach(([t,lv,en,ar,a,ds,xe,xa,ref])=>add(t,lv,en,ar,a,ds,xe,xa,null,ref));
+X.forEach(q=>{if(!q.h)delete q.h});
+const ET={
+ e1:{en:"CiteScore calculations",ar:"تمارين حساب الـ CiteScore",doc:1,sum:[["CiteScore = citations in a 4-year window ÷ documents published in the same window.","CiteScore = الاستشهادات في 4 سنين ÷ عدد الأبحاث في نفس الـ 4 سنين."],["Reverse: citations = CiteScore × documents.","بالعكس: الاستشهادات = CiteScore × عدد الأبحاث."],["Common mistakes: dividing by 4, flipping the division.","أخطاء شائعة: إنك تقسم على 4، أو تقلب القسمة."]]},
+ e2:{en:"h-index calculations",ar:"تمارين حساب الـ h-index",doc:1,sum:[["1) Sort citations from largest to smallest. 2) Write the rank next to each. 3) h = the last rank where citations ≥ rank.","1) رتّب الاستشهادات من الأكبر للأصغر. 2) اكتب الترتيب جنب كل ورقة. 3) h = آخر ترتيب عدد استشهاداته ≥ الترتيب."],["Example: 50, 25, 12, 8, 5, 3 → paper 5 has 5 ≥ 5 ✔, paper 6 has 3 < 6 ✘ → h = 5.","مثال: 50، 25، 12، 8، 5، 3 ← الورقة 5 عليها 5 ✔، والورقة 6 عليها 3 ✘ ← h = 5."]]},
+ e3:{en:"i10-index calculations",ar:"تمارين حساب الـ i10-index",doc:1,sum:[["i10-index = number of papers with at least 10 citations (10 itself counts).","i10-index = عدد الأوراق اللي عليها 10 استشهادات أو أكتر (والـ 10 نفسها بتتحسب)."]]},
+ e4:{en:"Reading results numbers",ar:"تمارين أرقام النتايج",doc:5,sum:[["Percentage points = simple subtraction: 97% − 91% = 6 points.","النقاط المئوية = طرح عادي: 97% − 91% = 6 نقط."],["Ablation: compare each configuration with the baseline to get each component's contribution.","الـ Ablation: قارن كل إعداد بالـ Baseline عشان تعرف مساهمة كل جزء."]]},
+ e5:{en:"Title & abstract exercises",ar:"تمارين العنوان والملخص",doc:3,sum:[["Titles: general, too long, vague, uncommon abbreviation, keyword order.","العناوين: عام، طويل، غامض، اختصار مش مشهور، ترتيب الكلمات."],["Abstracts: report numbers, no exaggeration, remove redundancy, keep consistent.","الملخص: اكتب الأرقام، بلاش مبالغة، شيل التكرار، وخليه متطابق."]]}
+};
+const ETOP=Object.entries(ET).map(([id,v])=>({id,en:v.en,ar:v.ar,doc:v.doc,sum:v.sum}));
+const B={ex:{label:["Exercises (calculations)","التمارين (حسابات)"],T:ETOP,Q:X,unit:"slide",docs:RDOCS}};
+Object.assign(B,RS_BANKS);for(const k in RS_BANKS)delete RS_BANKS[k];Object.assign(RS_BANKS,B);
+})();
 
 </script>
 <script>
